@@ -1,0 +1,3582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>seminara Motion Studio</title>
+  <!-- EMBEDDED_ASSETS_START -->
+  <script id="embedded-seminara-assets">
+    window.__EMBEDDED_SEMINARA_ASSETS__ = null;
+  </script>
+  <!-- EMBEDDED_ASSETS_END -->
+  <style>
+    :root {
+      --bg-app: #0E1015;
+      --bg-panel: #161922;
+      --bg-card: #1C202B;
+      --bg-hover: #232836;
+      --border: #242938;
+      --border-strong: #32394D;
+      --text: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent: #2362F0;
+      --accent-hover: #1B54D4;
+      --accent-soft: rgba(35, 98, 240, 0.14);
+      --accent-border: rgba(35, 98, 240, 0.48);
+      --success: #10B981;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(22, 25, 34, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #93C5FD;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      flex: 1;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px 28px;
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr) 316px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 308px;
+      }
+      .modes-sidebar {
+        grid-column: 1 / -1;
+      }
+      .mode-list {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Left Mode Selector Column */
+    .modes-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mode-item {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mode-item:hover {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    .mode-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #FFFFFF;
+    }
+
+    .mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .mode-item.active .mode-dot {
+      background: var(--accent);
+    }
+
+    /* Center Stage Column */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stage-well {
+      position: relative;
+      min-height: 455px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: #090B0F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 54px;
+      overflow: hidden;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      background: #0A0C10;
+      transition: max-width 0.2s ease, aspect-ratio 0.2s ease;
+    }
+
+    .stage-frame.ratio-9-16 {
+      aspect-ratio: 9 / 16;
+      max-width: 276px;
+    }
+
+    .stage-frame.ratio-1-1 {
+      aspect-ratio: 1 / 1;
+      max-width: 455px;
+    }
+
+    .stage-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .alpha-grid {
+      background-color: #161922;
+      background-image:
+        linear-gradient(45deg, #242938 25%, transparent 25%),
+        linear-gradient(-45deg, #242938 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #242938 75%),
+        linear-gradient(-45deg, transparent 75%, #242938 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    /* Stage Status Pill */
+    .stage-status {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 28px);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(22, 25, 34, 0.94);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      flex-shrink: 0;
+    }
+
+    .status-dot.loaded {
+      background: var(--success);
+    }
+
+    .status-link {
+      color: #93C5FD;
+      font-weight: 500;
+      font-size: 12px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    .status-link:hover {
+      color: #FFFFFF;
+    }
+
+    /* Export Progress Overlay */
+    .export-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(14, 16, 21, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .export-overlay.visible {
+      display: flex;
+    }
+
+    .progress-rail {
+      width: 220px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+
+    /* Timeline & Transport */
+    .timeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .timecode {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .timecode-now {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .scrubber-wrap {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .phase-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 999px;
+      background: #202533;
+      overflow: hidden;
+      display: flex;
+      pointer-events: none;
+    }
+
+    .phase-seg {
+      height: 100%;
+      border-right: 1px solid var(--bg-panel);
+    }
+
+    .phase-seg:last-child {
+      border-right: none;
+    }
+
+    .phase-fill {
+      position: absolute;
+      left: 0;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      pointer-events: none;
+    }
+
+    .phase-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-runnable-track {
+      height: 6px;
+      background: transparent;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--accent);
+      margin-top: -4px;
+      box-shadow: 0 0 0 3px rgba(35, 98, 240, 0.25);
+    }
+
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 0 3px rgba(35, 98, 240, 0.25);
+    }
+
+    input[type="range"].slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #262C3D;
+      cursor: pointer;
+    }
+
+    input[type="range"].slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #F3F4F6;
+      border: 2px solid var(--accent);
+    }
+
+    input[type="range"].slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #F3F4F6;
+      border: 2px solid var(--accent);
+    }
+
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .transport-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+    }
+
+    .speed-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .speed-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+    }
+
+    .seg-control.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      padding: 6px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .select-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .switch {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2A3042;
+      position: relative;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+
+    .switch.on {
+      background: var(--accent);
+    }
+
+    .switch.on::after {
+      transform: translateX(16px);
+    }
+
+    .ratio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ratio-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .ratio-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    .ratio-btn.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: #FFFFFF;
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .plate-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .plate-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+
+    .plate-btn.active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: #FFFFFF;
+    }
+
+    .plate-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
+    }
+
+    .export-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .export-stack .btn {
+      width: 100%;
+      height: 35px;
+    }
+
+    /* Inspect Layers Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(9, 11, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sprite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      gap: 10px;
+    }
+
+    .sprite-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .sprite-preview {
+      width: 82px;
+      height: 46px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      overflow: hidden;
+    }
+
+    .sprite-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .sprite-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Global Drag-and-Drop Overlay */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(14, 16, 21, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+    }
+
+    .drop-overlay.visible {
+      display: flex;
+    }
+
+    .drop-box {
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: var(--radius-lg);
+      border: 2px dashed var(--accent);
+      background: var(--bg-panel);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Global Drag-and-Drop Overlay -->
+    <div id="drop-overlay" class="drop-overlay">
+      <div class="drop-box">
+        <div style="font-size: 14px; font-weight: 600;">Drop seminara logo files</div>
+        <div style="font-size: 12px; color: var(--text-secondary);">Drop seminara light.jpg and/or seminara favicon.png anywhere. Wordmark and favicon are auto-detected, keyed, segmented, and saved locally.</div>
+      </div>
+    </div>
+
+    <!-- Inspect Layers Modal -->
+    <div id="inspect-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="section-head" style="margin-bottom: 0;">
+          <div>
+            <div style="font-size: 14px; font-weight: 600;">Inspect extracted layers</div>
+            <div style="font-size: 12px; color: var(--text-secondary);">Verify clean background keying and per-glyph segmentation on a transparent checkerboard.</div>
+          </div>
+          <button id="btn-close-modal" class="btn">Close</button>
+        </div>
+
+        <div id="modal-sprite-grid" class="sprite-grid"></div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--border);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 12px; color: var(--text-secondary);">Keying threshold</span>
+            <input id="keying-slider" type="range" min="4" max="72" step="1" value="22" class="slider" style="width: 130px;" />
+            <span id="keying-val" class="tabular" style="font-size: 12px; width: 22px;">22</span>
+          </div>
+          <button id="btn-reset-logos" class="btn">Reset to built-in vectors</button>
+        </div>
+      </div>
+    </div>
+
+    <input id="file-input" type="file" accept="image/*,.svg" multiple class="hidden" />
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">s</div>
+          <div class="brand-name">seminara Motion Studio</div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-load-files" class="btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span>Load logo files</span>
+          </button>
+          <button id="btn-inspect-layers" class="btn">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
+            </svg>
+            <span>Inspect layers</span>
+          </button>
+          <button id="btn-save-standalone" class="btn btn-primary">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Save standalone page</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Studio Workspace -->
+    <main class="workspace">
+
+      <!-- Left Column: Animation Modes -->
+      <aside class="modes-sidebar">
+        <div class="panel">
+          <div class="section-head">
+            <span class="section-title">Intro animations</span>
+            <span class="section-sub">Full wordmark</span>
+          </div>
+          <div class="mode-list">
+            <button class="mode-item active" data-mode="intro-baseline">
+              <span>Baseline &amp; dot lock</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="intro-slit-beam">
+              <span>Slit-beam reveal</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="intro-kerning">
+              <span>Breathing kerning</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="intro-split-shutter">
+              <span>Split-shutter assembly</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="intro-wave">
+              <span>Wave cascade</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="intro-editorial">
+              <span>Editorial sweep</span>
+              <span class="mode-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head">
+            <span class="section-title">Outro &amp; reveal</span>
+            <span class="section-sub">Favicon morph</span>
+          </div>
+          <div class="mode-list">
+            <button class="mode-item" data-mode="outro-tittle">
+              <span>Outro: Tittle-to-Tile</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="outro-magnetic">
+              <span>Outro: Magnetic pull</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="outro-slit">
+              <span>Outro: Slit-shutter fold</span>
+              <span class="mode-dot"></span>
+            </button>
+            <button class="mode-item" data-mode="reveal-unfold">
+              <span>Reveal: Favicon unfold</span>
+              <span class="mode-dot"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Stage + Timeline -->
+      <section class="stage-col">
+        <div class="stage-well">
+          <div id="stage-frame" class="stage-frame">
+            <canvas id="stage-canvas" class="stage-canvas"></canvas>
+
+            <!-- Export Progress Overlay -->
+            <div id="export-overlay" class="export-overlay">
+              <div id="export-title" style="font-size: 13px; font-weight: 600;">Rendering 1080p 60fps video...</div>
+              <div class="progress-rail"><div id="export-bar" class="progress-bar"></div></div>
+              <div id="export-pct" class="tabular" style="font-size: 12px; color: var(--text-secondary);">0%</div>
+            </div>
+          </div>
+
+          <div class="stage-status">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-text">Drop seminara light.jpg and seminara favicon.png to animate your exact files.</span>
+            <button id="btn-status-upload" class="status-link">Load files</button>
+          </div>
+        </div>
+
+        <!-- Timeline & Transport Bar -->
+        <div class="panel">
+          <div class="timeline-top">
+            <div class="timecode tabular">
+              <span id="time-now" class="timecode-now">0.00s</span>
+              <span>/</span>
+              <span id="time-total">3.00s</span>
+              <span>·</span>
+              <span id="frame-now">Frame 0</span>
+            </div>
+            <span id="phase-now" style="color: var(--text-secondary);">Hero reveal</span>
+          </div>
+
+          <div class="scrubber-wrap">
+            <div id="phase-rail" class="phase-rail"></div>
+            <div id="phase-fill" class="phase-fill" style="width: 0%;"></div>
+            <input id="scrubber" type="range" min="0" max="3.00" step="0.002" value="0" class="scrubber" />
+          </div>
+          <div id="phase-labels" class="phase-labels"></div>
+
+          <div class="transport-row">
+            <div class="transport-group">
+              <button id="btn-play" class="btn btn-primary">
+                <svg id="icon-play" class="hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="icon-pause" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <span id="play-text">Pause</span>
+              </button>
+              <button id="btn-restart" class="btn">Restart</button>
+              <button id="btn-loop" class="btn btn-active">Loop</button>
+              <button id="btn-fade" class="btn">Fade out exit</button>
+            </div>
+
+            <div class="speed-group tabular">
+              <button class="speed-btn" data-speed="0.25">0.25x</button>
+              <button class="speed-btn" data-speed="0.5">0.5x</button>
+              <button class="speed-btn active" data-speed="1">1x</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Controls, Sound Design & Exports -->
+      <aside class="sidebar">
+
+        <!-- Intro Dock Controls -->
+        <div id="intro-dock-panel" class="panel">
+          <div class="section-head">
+            <span class="section-title">Intro dock controls</span>
+          </div>
+          <div class="control-stack">
+            <div class="field-row">
+              <div class="field-label"><span>After reveal</span></div>
+              <div class="seg-control two-col">
+                <button class="seg-btn active" data-after="dock">Dock to top-left</button>
+                <button class="seg-btn" data-after="center">Hold center</button>
+              </div>
+            </div>
+
+            <div id="dock-subcontrols" class="control-stack">
+              <div class="field-row">
+                <div class="field-label tabular">
+                  <span>Docked size</span>
+                  <span id="val-dock-size">30%</span>
+                </div>
+                <input id="slider-dock-size" type="range" min="18" max="48" step="1" value="30" class="slider" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label"><span>Corner margin</span></div>
+                <div class="seg-control">
+                  <button class="seg-btn" data-margin="compact">Compact</button>
+                  <button class="seg-btn active" data-margin="standard">Standard</button>
+                  <button class="seg-btn" data-margin="reels">Reels-safe</button>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <span>Show title guide</span>
+                <button id="toggle-title-guide" class="switch" aria-label="Toggle title guide"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sound Design -->
+        <div class="panel">
+          <div class="section-head">
+            <span class="section-title">Sound design</span>
+            <button id="btn-audition" class="btn" style="height: 26px; padding: 0 9px; font-size: 11px;">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="width: 12px; height: 12px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+              </svg>
+              <span>Audition sound</span>
+            </button>
+          </div>
+          <div class="control-stack">
+            <select id="select-sound-pack" class="select-input" aria-label="Sound pack">
+              <option value="crystal" selected>Crystal chime</option>
+              <option value="celesta">Warm celesta</option>
+              <option value="marimba">Marimba &amp; sub</option>
+              <option value="velvet">Velvet synth bloom</option>
+              <option value="broadcast">Minimalist broadcast</option>
+              <option value="muted">Muted</option>
+            </select>
+
+            <div class="field-row">
+              <div class="field-label tabular">
+                <span>Volume</span>
+                <span id="val-volume">80%</span>
+              </div>
+              <input id="slider-volume" type="range" min="0" max="100" step="1" value="80" class="slider" />
+            </div>
+
+            <div class="field-row">
+              <div class="field-label tabular">
+                <span>Reverb shimmer</span>
+                <span id="val-reverb">45%</span>
+              </div>
+              <input id="slider-reverb" type="range" min="0" max="100" step="1" value="45" class="slider" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Aspect Ratio & Plate -->
+        <div class="panel">
+          <div class="section-head">
+            <span class="section-title">Canvas &amp; plate</span>
+            <button id="btn-safe-zones" style="font-size: 12px; color: var(--text-secondary);">Safe zones: Off</button>
+          </div>
+          <div class="control-stack">
+            <div class="ratio-grid tabular">
+              <button class="ratio-btn active" data-aspect="16:9">
+                <span style="width: 22px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px;"></span>
+                <span>16:9</span>
+              </button>
+              <button class="ratio-btn" data-aspect="9:16">
+                <span style="width: 13px; height: 22px; border: 1.5px solid currentColor; border-radius: 2px;"></span>
+                <span>9:16</span>
+              </button>
+              <button class="ratio-btn" data-aspect="1:1">
+                <span style="width: 17px; height: 17px; border: 1.5px solid currentColor; border-radius: 2px;"></span>
+                <span>1:1</span>
+              </button>
+            </div>
+
+            <div class="plate-grid">
+              <button class="plate-btn active" data-plate="dark">
+                <span class="plate-swatch" style="background: #0A0C10;"></span>
+                <span>Dark</span>
+              </button>
+              <button class="plate-btn" data-plate="light">
+                <span class="plate-swatch" style="background: #F7F8FA;"></span>
+                <span>Light</span>
+              </button>
+              <button class="plate-btn" data-plate="alpha">
+                <span class="plate-swatch alpha-grid"></span>
+                <span>Transparent</span>
+              </button>
+              <button class="plate-btn" data-plate="video">
+                <span class="plate-swatch" style="background: linear-gradient(135deg, #1E3A8A, #3B82F6);"></span>
+                <span>Blurred video</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Assets -->
+        <div class="panel">
+          <div class="section-head">
+            <span class="section-title">Export assets</span>
+            <span id="export-res-badge" class="tabular" style="font-size: 11px; color: var(--text-secondary);">1920×1080 · 60fps</span>
+          </div>
+          <div class="export-stack">
+            <button id="btn-export-webm" class="btn btn-primary">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>Export 1080p video (.webm)</span>
+            </button>
+            <button id="btn-export-wav" class="btn">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+              </svg>
+              <span>Export SFX stem (.wav)</span>
+            </button>
+            <button id="btn-export-png" class="btn">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+              </svg>
+              <span>Export end frame (.png)</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    /**
+     * seminara Motion Studio
+     * Complete single-file HTML5 Canvas animation studio + Stereo Convolution Reverb Web Audio Engine
+     * + Per-Glyph Auto-Segmentation + IndexedDB Persistence + Standalone HTML Export
+     */
+
+    // =========================================================================
+    // 1. MATH & STUDIO EASING
+    // =========================================================================
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const norm = (t, s, e) => (e <= s ? (t >= e ? 1 : 0) : clamp((t - s) / (e - s), 0, 1));
+
+    function makeBezier(x1, y1, x2, y2) {
+      const sx = (t) => ((1 - 3 * x2 + 3 * x1) * t * t * t) + ((3 * x2 - 6 * x1) * t * t) + (3 * x1 * t);
+      const sy = (t) => ((1 - 3 * y2 + 3 * y1) * t * t * t) + ((3 * y2 - 6 * y1) * t * t) + (3 * y1 * t);
+      const dx = (t) => 3 * (1 - 3 * x2 + 3 * x1) * t * t + 2 * (3 * x2 - 6 * x1) * t + 3 * x1;
+      return (x) => {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        let t = x;
+        for (let i = 0; i < 6; i++) {
+          const err = sx(t) - x;
+          const d = dx(t);
+          if (Math.abs(err) < 1e-5 || Math.abs(d) < 1e-6) break;
+          t -= err / d;
+        }
+        return sy(clamp(t, 0, 1));
+      };
+    }
+
+    const easeOutExpo = makeBezier(0.16, 1, 0.3, 1);
+    const easeInOutQuart = makeBezier(0.76, 0, 0.24, 1);
+    const easeInOutCubic = makeBezier(0.65, 0, 0.35, 1);
+    const easeOutCubic = makeBezier(0.33, 1, 0.68, 1);
+
+    function backOutSpring(t, zeta = 0.56, omega = 17.5) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      const wd = omega * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + (zeta * omega / wd) * Math.sin(wd * t));
+    }
+
+    function quadBezier(p0, p1, p2, t) {
+      const inv = 1 - t;
+      return inv * inv * p0 + 2 * inv * t * p1 + t * t * p2;
+    }
+
+    function roundedRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove('visible'), 2600);
+    }
+
+    // =========================================================================
+    // 2. INDEXEDDB PERSISTENCE ("seminara_motion_studio_v2")
+    // =========================================================================
+    const DB_NAME = 'seminara_motion_studio_v2';
+    const STORE_NAME = 'assets';
+
+    function openDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function dbPut(key, val) {
+      try {
+        const db = await openDB();
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(val, key);
+      } catch {}
+    }
+
+    async function dbGet(key) {
+      try {
+        const db = await openDB();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function dbClear() {
+      try {
+        const db = await openDB();
+        if (!db) return;
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+      } catch {}
+    }
+
+    // =========================================================================
+    // 3. ASSET PIPELINE: PER-GLYPH SEGMENTATION & 2X VECTOR FALLBACK
+    // =========================================================================
+    const assets = {
+      wordmarkLoaded: false,
+      faviconLoaded: false,
+      wordmarkDataUrl: null,
+      faviconDataUrl: null,
+      wordmarkName: '',
+      faviconName: '',
+      rawWordmarkImg: null,
+      rawFaviconImg: null,
+      keyingThreshold: 22,
+
+      brandHex: '#2362F0',
+      contentW: 750,
+      contentH: 190,
+      crossbarRatio: 0.54, // Exact stencil crossbar height of 'e' and 'a'
+      glyphs: [],          // Individual sorted base glyphs: [s, e, m, i-stem, n, a1, r, a2]
+      sGlyph: null,        // { x, y, w, h, cx, cy, blueCanvas, whiteCanvas }
+      iDot: null,          // { x, y, w, h, cx, cy, angleDeg, canvas }
+      eminara: null,       // Composite of all glyphs except s & iDot
+      fullWordmark: null,  // Complete crisp wordmark for rigid top-left dock
+      favicon: null,       // { w, h, radiusRatio, canvas, isSynthetic }
+    };
+
+    function createCanvas(w, h) {
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w));
+      c.height = Math.max(1, Math.round(h));
+      return c;
+    }
+
+    function rgbToHex(r, g, b) {
+      const h = (n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+      return `#${h(r)}${h(g)}${h(b)}`;
+    }
+
+    function renderVectorGlyph(pathObj, x, y, w, h, color, fillRule = 'nonzero', offsetX = 0, offsetY = 0) {
+      const sc = 2; // Crisp 2x offscreen rasterization
+      const c = createCanvas(w * sc, h * sc);
+      const ctx = c.getContext('2d');
+      ctx.scale(sc, sc);
+      ctx.translate(-x + offsetX, -y + offsetY);
+      ctx.fillStyle = color;
+      if (pathObj instanceof Path2D) ctx.fill(pathObj, fillRule);
+      else ctx.fillRect(pathObj.rx, pathObj.ry, pathObj.rw, pathObj.rh);
+      return c;
+    }
+
+    function buildVectorFallback() {
+      const W = 750, H = 190, color = '#2362F0';
+      assets.brandHex = color;
+      assets.contentW = W;
+      assets.contentH = H;
+      assets.crossbarRatio = 100 / H;
+
+      const sPath = new Path2D('M 61,76 L 81,76 C 80,55 64,44 42,44 C 18,44 5,56 5,74 C 5,93 18,101 40,106 C 57,110 64,113 64,121 C 64,130 55,135 43,135 C 29,135 22,128 21,117 L 1,117 C 2,139 19,150 43,150 C 69,150 84,138 84,119 C 84,100 71,92 48,87 C 31,83 25,80 25,72 C 25,64 32,59 42,59 C 53,59 60,65 61,76 Z');
+      const ePath = new Path2D('M 98,96 C 98,64 117,44 144,44 C 172,44 190,65 190,96 L 98,96 Z M 119,82 L 169,82 C 167,67 157,60 144,60 C 131,60 121,68 119,82 Z M 98,104 L 119,104 C 121,123 131,134 146,134 C 157,134 164,129 167,121 L 187,121 C 182,139 167,150 145,150 C 117,150 98,132 98,104 Z');
+      const mPath = new Path2D('M 204,46 L 224,46 L 224,60 C 231,50 241,44 254,44 C 268,44 277,50 282,61 C 289,50 300,44 314,44 C 334,44 346,57 346,79 L 346,148 L 325,148 L 325,84 C 325,69 318,62 307,62 C 294,62 285,71 285,86 L 285,148 L 264,148 L 264,84 C 264,69 258,62 246,62 C 234,62 225,71 225,86 L 225,148 L 204,148 Z');
+      const nPath = new Path2D('M 403,46 L 423,46 L 423,60 C 430,50 441,44 455,44 C 474,44 486,57 486,79 L 486,148 L 465,148 L 465,84 C 465,69 458,62 446,62 C 433,62 424,71 424,86 L 424,148 L 403,148 Z');
+      const aPathStr = 'M 5,76 C 7,54 22,44 45,44 C 71,44 86,57 86,78 L 86,96 L 66,96 L 66,78 C 66,66 58,60 45,60 C 33,60 26,66 25,76 Z M 66,104 L 86,104 L 86,148 L 67,148 L 67,138 C 60,146 49,150 35,150 C 14,150 2,139 2,122 C 2,102 18,93 43,91 L 66,89 L 66,96 L 66,104 Z M 66,112 L 45,113 C 30,114 23,118 23,125 C 23,132 29,136 40,136 C 55,136 66,128 66,116 Z';
+      const rPath = new Path2D('M 604,46 L 624,46 L 624,63 C 630,51 640,45 654,45 L 656,45 L 656,65 L 652,65 C 634,65 625,75 625,94 L 625,148 L 604,148 Z');
+
+      const sBlue = renderVectorGlyph(sPath, 1, 43, 84, 108, color);
+      const sWhite = renderVectorGlyph(sPath, 1, 43, 84, 108, '#FFFFFF');
+      const eCan = renderVectorGlyph(ePath, 97, 43, 94, 108, color, 'evenodd');
+      const mCan = renderVectorGlyph(mPath, 203, 43, 144, 106, color);
+      const iCan = renderVectorGlyph({ rx: 364, ry: 46, rw: 21, rh: 102 }, 363, 45, 23, 104, color);
+      const nCan = renderVectorGlyph(nPath, 402, 43, 85, 106, color);
+      const a1Can = renderVectorGlyph(new Path2D(aPathStr), 1, 43, 86, 108, color, 'evenodd');
+      const rCan = renderVectorGlyph(rPath, 603, 44, 54, 105, color);
+      const a2Can = renderVectorGlyph(new Path2D(aPathStr), 1, 43, 86, 108, color, 'evenodd');
+
+      assets.glyphs = [
+        { id: 's', label: 's', x: 1, y: 43, w: 84, h: 108, cx: 43, cy: 97, canvas: sBlue },
+        { id: 'e', label: 'e', x: 97, y: 43, w: 94, h: 108, cx: 144, cy: 97, canvas: eCan },
+        { id: 'm', label: 'm', x: 203, y: 43, w: 144, h: 106, cx: 275, cy: 96, canvas: mCan },
+        { id: 'i', label: 'i stem', x: 363, y: 45, w: 23, h: 104, cx: 374.5, cy: 97, canvas: iCan },
+        { id: 'n', label: 'n', x: 402, y: 43, w: 85, h: 106, cx: 444.5, cy: 96, canvas: nCan },
+        { id: 'a1', label: 'a', x: 501, y: 43, w: 86, h: 108, cx: 544, cy: 97, canvas: a1Can },
+        { id: 'r', label: 'r', x: 603, y: 44, w: 54, h: 105, cx: 630, cy: 96.5, canvas: rCan },
+        { id: 'a2', label: 'a', x: 661, y: 43, w: 86, h: 108, cx: 704, cy: 97, canvas: a2Can },
+      ];
+
+      assets.sGlyph = { ...assets.glyphs[0], blueCanvas: sBlue, whiteCanvas: sWhite };
+
+      const dotSize = 30;
+      const dotCanvas = createCanvas(dotSize * 2, dotSize * 2);
+      const dCtx = dotCanvas.getContext('2d');
+      dCtx.scale(2, 2);
+      dCtx.translate(dotSize / 2, dotSize / 2);
+      dCtx.rotate(-13 * Math.PI / 180);
+      dCtx.fillStyle = color;
+      dCtx.fillRect(-11.5, -11.5, 23, 23);
+      assets.iDot = {
+        x: 374.5 - dotSize / 2,
+        y: 19 - dotSize / 2,
+        w: dotSize,
+        h: dotSize,
+        cx: 374.5,
+        cy: 19,
+        angleDeg: -13,
+        canvas: dotCanvas,
+      };
+
+      // Composite eminara & fullWordmark at 2x
+      const emW = 656, emH = 110;
+      const emCanvas = createCanvas(emW * 2, emH * 2);
+      const emCtx = emCanvas.getContext('2d');
+      emCtx.scale(2, 2);
+      for (let k = 1; k < assets.glyphs.length; k++) {
+        const g = assets.glyphs[k];
+        emCtx.drawImage(g.canvas, g.x - 95, g.y - 42, g.w, g.h);
+      }
+      assets.eminara = { x: 95, y: 42, w: emW, h: emH, cx: 95 + emW / 2, cy: 42 + emH / 2, canvas: emCanvas };
+
+      const fullCanvas = createCanvas(W * 2, H * 2);
+      const fCtx = fullCanvas.getContext('2d');
+      fCtx.scale(2, 2);
+      assets.glyphs.forEach(g => fCtx.drawImage(g.canvas, g.x, g.y, g.w, g.h));
+      fCtx.drawImage(assets.iDot.canvas, assets.iDot.x, assets.iDot.y, assets.iDot.w, assets.iDot.h);
+      assets.fullWordmark = { w: W, h: H, canvas: fullCanvas };
+
+      if (!assets.faviconLoaded) synthesizeFavicon();
+      refreshAssetUI();
+    }
+
+    function synthesizeFavicon() {
+      const size = 256;
+      const c = createCanvas(size, size);
+      const ctx = c.getContext('2d');
+      roundedRectPath(ctx, 0, 0, size, size, size * 0.20);
+      ctx.fillStyle = assets.brandHex;
+      ctx.fill();
+      if (assets.sGlyph && assets.sGlyph.whiteCanvas) {
+        const sg = assets.sGlyph;
+        const th = size * 0.64;
+        const sc = th / sg.h;
+        ctx.drawImage(sg.whiteCanvas, (size - sg.w * sc) / 2, (size - sg.h * sc) / 2, sg.w * sc, sg.h * sc);
+      }
+      assets.favicon = { w: size, h: size, radiusRatio: 0.20, canvas: c, isSynthetic: true };
+    }
+
+    function segmentWordmark(img) {
+      const maxW = 1400;
+      const sc = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+      const W = Math.max(1, Math.round(img.naturalWidth * sc));
+      const H = Math.max(1, Math.round(img.naturalHeight * sc));
+
+      const work = createCanvas(W, H);
+      const ctx = work.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, W, H);
+      const imgData = ctx.getImageData(0, 0, W, H);
+      const d = imgData.data;
+
+      const corners = [0, (W - 1) * 4, ((H - 1) * W) * 4, ((H - 1) * W + (W - 1)) * 4];
+      let transparentCorners = 0;
+      let lumSum = 0;
+      for (const idx of corners) {
+        if (d[idx + 3] < 220) transparentCorners++;
+        lumSum += 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
+      }
+      const bgMode = transparentCorners >= 2 ? 'transparent' : (lumSum / 4 < 128 ? 'dark' : 'light');
+
+      let fr = 35, fg = 98, fb = 240;
+      const floor = assets.keyingThreshold;
+
+      if (bgMode === 'dark') {
+        const samples = [];
+        for (let i = 0; i < d.length; i += 16) {
+          const mx = Math.max(d[i], d[i + 1], d[i + 2]);
+          if (mx > floor + 35) samples.push({ r: d[i], g: d[i + 1], b: d[i + 2], s: mx });
+        }
+        if (samples.length > 0) {
+          samples.sort((a, b) => b.s - a.s);
+          const n = Math.max(1, Math.floor(samples.length * 0.12));
+          let sr = 0, sg = 0, sb = 0;
+          for (let i = 0; i < n; i++) { sr += samples[i].r; sg += samples[i].g; sb += samples[i].b; }
+          fr = Math.round(sr / n); fg = Math.round(sg / n); fb = Math.round(sb / n);
+        }
+        const peak = Math.max(fr, fg, fb, 64);
+        for (let i = 0; i < d.length; i += 4) {
+          const mx = Math.max(d[i], d[i + 1], d[i + 2]);
+          const a = clamp((mx - floor) / Math.max(1, peak - floor), 0, 1);
+          d[i] = fr; d[i + 1] = fg; d[i + 2] = fb;
+          d[i + 3] = Math.round(a * 255);
+        }
+      } else if (bgMode === 'light') {
+        const samples = [];
+        for (let i = 0; i < d.length; i += 16) {
+          const dist = Math.max(255 - d[i], 255 - d[i + 1], 255 - d[i + 2]);
+          if (dist > floor + 35) samples.push({ r: d[i], g: d[i + 1], b: d[i + 2], s: dist });
+        }
+        if (samples.length > 0) {
+          samples.sort((a, b) => b.s - a.s);
+          const n = Math.max(1, Math.floor(samples.length * 0.12));
+          let sr = 0, sg = 0, sb = 0;
+          for (let i = 0; i < n; i++) { sr += samples[i].r; sg += samples[i].g; sb += samples[i].b; }
+          fr = Math.round(sr / n); fg = Math.round(sg / n); fb = Math.round(sb / n);
+        }
+        const peak = Math.max(255 - fr, 255 - fg, 255 - fb, 64);
+        for (let i = 0; i < d.length; i += 4) {
+          const dist = Math.max(255 - d[i], 255 - d[i + 1], 255 - d[i + 2]);
+          const a = clamp((dist - floor) / Math.max(1, peak - floor), 0, 1);
+          d[i] = fr; d[i + 1] = fg; d[i + 2] = fb;
+          d[i + 3] = Math.round(a * 255);
+        }
+      } else {
+        let sr = 0, sg = 0, sb = 0, cnt = 0;
+        for (let i = 0; i < d.length; i += 16) {
+          if (d[i + 3] > 200) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++; }
+        }
+        if (cnt > 0) { fr = Math.round(sr / cnt); fg = Math.round(sg / cnt); fb = Math.round(sb / cnt); }
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+      assets.brandHex = rgbToHex(fr, fg, fb);
+
+      // Connected-component labeling (4-connectivity BFS)
+      const labels = new Int32Array(W * H);
+      const queue = new Int32Array(W * H);
+      const comps = [];
+      let nextLabel = 1;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const idx = y * W + x;
+          if (labels[idx] !== 0 || d[idx * 4 + 3] <= 42) continue;
+          const lbl = nextLabel++;
+          let head = 0, tail = 0;
+          queue[tail++] = idx;
+          labels[idx] = lbl;
+
+          let minX = x, maxX = x, minY = y, maxY = y;
+          let area = 0, sumX = 0, sumY = 0;
+
+          while (head < tail) {
+            const cur = queue[head++];
+            const cx = cur % W;
+            const cy = (cur - cx) / W;
+            area++; sumX += cx; sumY += cy;
+            if (cx < minX) minX = cx;
+            if (cx > maxX) maxX = cx;
+            if (cy < minY) minY = cy;
+            if (cy > maxY) maxY = cy;
+
+            if (cx > 0 && labels[cur - 1] === 0 && d[(cur - 1) * 4 + 3] > 42) { labels[cur - 1] = lbl; queue[tail++] = cur - 1; }
+            if (cx < W - 1 && labels[cur + 1] === 0 && d[(cur + 1) * 4 + 3] > 42) { labels[cur + 1] = lbl; queue[tail++] = cur + 1; }
+            if (cy > 0 && labels[cur - W] === 0 && d[(cur - W) * 4 + 3] > 42) { labels[cur - W] = lbl; queue[tail++] = cur - W; }
+            if (cy < H - 1 && labels[cur + W] === 0 && d[(cur + W) * 4 + 3] > 42) { labels[cur + W] = lbl; queue[tail++] = cur + W; }
+          }
+
+          if (area >= 16) {
+            comps.push({
+              lbl, area, minX, maxX, minY, maxY,
+              w: maxX - minX + 1, h: maxY - minY + 1,
+              cx: sumX / area, cy: sumY / area,
+            });
+          }
+        }
+      }
+
+      if (comps.length === 0) return;
+
+      let gMinX = W, gMinY = H, gMaxX = 0, gMaxY = 0;
+      for (const c of comps) {
+        if (c.minX < gMinX) gMinX = c.minX;
+        if (c.minY < gMinY) gMinY = c.minY;
+        if (c.maxX > gMaxX) gMaxX = c.maxX;
+        if (c.maxY > gMaxY) gMaxY = c.maxY;
+      }
+      const contentW = gMaxX - gMinX + 1;
+      const contentH = gMaxY - gMinY + 1;
+
+      // Identify detached i-dot
+      let iDotComp = null;
+      for (const c of comps) {
+        const relYMax = (c.maxY - gMinY) / contentH;
+        const relCX = (c.cx - gMinX) / contentW;
+        if (relYMax < 0.48 && relCX > 0.22 && relCX < 0.78) {
+          if (!iDotComp || c.minY < iDotComp.minY) iDotComp = c;
+        }
+      }
+
+      // Group remaining components into individual glyphs by horizontal overlap (merges split 'e' and 'a' halves)
+      const bodyComps = comps.filter(c => c !== iDotComp).sort((a, b) => a.minX - b.minX);
+      const groups = [];
+      for (const c of bodyComps) {
+        let merged = false;
+        for (const g of groups) {
+          const overlap = Math.min(g.maxX, c.maxX) - Math.max(g.minX, c.minX);
+          const minW = Math.min(g.maxX - g.minX + 1, c.w);
+          if (overlap > minW * 0.25) {
+            g.lbls.add(c.lbl);
+            g.minX = Math.min(g.minX, c.minX);
+            g.maxX = Math.max(g.maxX, c.maxX);
+            g.minY = Math.min(g.minY, c.minY);
+            g.maxY = Math.max(g.maxY, c.maxY);
+            merged = true;
+            break;
+          }
+        }
+        if (!merged) {
+          groups.push({ lbls: new Set([c.lbl]), minX: c.minX, maxX: c.maxX, minY: c.minY, maxY: c.maxY });
+        }
+      }
+      groups.sort((a, b) => a.minX - b.minX);
+
+      const extractByLabels = (labelSet, minX, minY, maxX, maxY, tintWhite = false) => {
+        const pad = 1;
+        const x0 = Math.max(0, minX - pad);
+        const y0 = Math.max(0, minY - pad);
+        const x1 = Math.min(W - 1, maxX + pad);
+        const y1 = Math.min(H - 1, maxY + pad);
+        const sw = x1 - x0 + 1;
+        const sh = y1 - y0 + 1;
+        const c = createCanvas(sw, sh);
+        const oCtx = c.getContext('2d');
+        const out = oCtx.createImageData(sw, sh);
+        const od = out.data;
+
+        for (let yy = 0; yy < sh; yy++) {
+          const sy = y0 + yy;
+          for (let xx = 0; xx < sw; xx++) {
+            const sx = x0 + xx;
+            const sIdx = sy * W + sx;
+            let keep = labelSet.has(labels[sIdx]);
+            if (!keep && d[sIdx * 4 + 3] > 0) {
+              if (
+                (sx > 0 && labelSet.has(labels[sIdx - 1])) ||
+                (sx < W - 1 && labelSet.has(labels[sIdx + 1])) ||
+                (sy > 0 && labelSet.has(labels[sIdx - W])) ||
+                (sy < H - 1 && labelSet.has(labels[sIdx + W]))
+              ) keep = true;
+            }
+            if (keep) {
+              const di = (yy * sw + xx) * 4;
+              od[di] = tintWhite ? 255 : d[sIdx * 4];
+              od[di + 1] = tintWhite ? 255 : d[sIdx * 4 + 1];
+              od[di + 2] = tintWhite ? 255 : d[sIdx * 4 + 2];
+              od[di + 3] = d[sIdx * 4 + 3];
+            }
+          }
+        }
+        oCtx.putImageData(out, 0, 0);
+        return { canvas: c, x: x0 - gMinX, y: y0 - gMinY, w: sw, h: sh };
+      };
+
+      const glyphNames = ['s', 'e', 'm', 'i stem', 'n', 'a', 'r', 'a'];
+      assets.contentW = contentW;
+      assets.contentH = contentH;
+      assets.crossbarRatio = 0.54;
+
+      assets.glyphs = groups.map((g, idx) => {
+        const sp = extractByLabels(g.lbls, g.minX, g.minY, g.maxX, g.maxY, false);
+        return {
+          id: `g${idx}`,
+          label: glyphNames[idx] || `glyph ${idx + 1}`,
+          ...sp,
+          cx: sp.x + sp.w / 2,
+          cy: sp.y + sp.h / 2,
+        };
+      });
+
+      if (groups.length > 0) {
+        const g0 = groups[0];
+        const sWhite = extractByLabels(g0.lbls, g0.minX, g0.minY, g0.maxX, g0.maxY, true);
+        assets.sGlyph = { ...assets.glyphs[0], blueCanvas: assets.glyphs[0].canvas, whiteCanvas: sWhite.canvas };
+      }
+
+      if (iDotComp) {
+        const sp = extractByLabels(new Set([iDotComp.lbl]), iDotComp.minX, iDotComp.minY, iDotComp.maxX, iDotComp.maxY, false);
+        assets.iDot = { ...sp, cx: sp.x + sp.w / 2, cy: sp.y + sp.h / 2, angleDeg: -13 };
+      }
+
+      if (groups.length > 1) {
+        const restSet = new Set();
+        let eMinX = W, eMinY = H, eMaxX = 0, eMaxY = 0;
+        for (let k = 1; k < groups.length; k++) {
+          groups[k].lbls.forEach(l => restSet.add(l));
+          if (groups[k].minX < eMinX) eMinX = groups[k].minX;
+          if (groups[k].minY < eMinY) eMinY = groups[k].minY;
+          if (groups[k].maxX > eMaxX) eMaxX = groups[k].maxX;
+          if (groups[k].maxY > eMaxY) eMaxY = groups[k].maxY;
+        }
+        const sp = extractByLabels(restSet, eMinX, eMinY, eMaxX, eMaxY, false);
+        assets.eminara = { ...sp, cx: sp.x + sp.w / 2, cy: sp.y + sp.h / 2 };
+      }
+
+      const fullCanvas = createCanvas(contentW, contentH);
+      fullCanvas.getContext('2d').drawImage(work, gMinX, gMinY, contentW, contentH, 0, 0, contentW, contentH);
+      assets.fullWordmark = { w: contentW, h: contentH, canvas: fullCanvas };
+
+      assets.wordmarkLoaded = true;
+      if (!assets.faviconLoaded) synthesizeFavicon();
+      refreshAssetUI();
+      renderCurrentFrame();
+    }
+
+    function processFavicon(img) {
+      const maxS = 512;
+      const sc = Math.max(img.naturalWidth, img.naturalHeight) > maxS ? maxS / Math.max(img.naturalWidth, img.naturalHeight) : 1;
+      const W = Math.max(1, Math.round(img.naturalWidth * sc));
+      const H = Math.max(1, Math.round(img.naturalHeight * sc));
+      const work = createCanvas(W, H);
+      const ctx = work.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, W, H);
+      const d = ctx.getImageData(0, 0, W, H).data;
+
+      let minX = W, minY = H, maxX = 0, maxY = 0;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          if (d[(y * W + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX) { minX = 0; minY = 0; maxX = W - 1; maxY = H - 1; }
+      const tw = maxX - minX + 1;
+      const th = maxY - minY + 1;
+      const out = createCanvas(tw, th);
+      out.getContext('2d').drawImage(work, minX, minY, tw, th, 0, 0, tw, th);
+
+      assets.favicon = { w: tw, h: th, radiusRatio: 0.20, canvas: out, isSynthetic: false };
+      assets.faviconLoaded = true;
+      refreshAssetUI();
+      renderCurrentFrame();
+    }
+
+    function dataUrlToImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || f.name.toLowerCase().endsWith('.svg'));
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const dataUrl = await fileToDataUrl(file);
+          const img = await dataUrlToImage(dataUrl);
+          const ratio = img.naturalWidth / Math.max(1, img.naturalHeight);
+          if (ratio > 1.8) {
+            assets.rawWordmarkImg = img;
+            assets.wordmarkDataUrl = dataUrl;
+            assets.wordmarkName = file.name;
+            segmentWordmark(img);
+            await dbPut('wordmark', { dataUrl, name: file.name });
+          } else {
+            assets.rawFaviconImg = img;
+            assets.faviconDataUrl = dataUrl;
+            assets.faviconName = file.name;
+            processFavicon(img);
+            await dbPut('favicon', { dataUrl, name: file.name });
+          }
+        } catch (err) {
+          console.error('Upload error:', err);
+        }
+      }
+      showToast('Seminara logo files loaded and saved locally');
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & 10 ANIMATION MODES
+    // =========================================================================
+    const state = {
+      mode: 'intro-baseline', // Default: Intro: Baseline & dot lock
+      time: 0,
+      playing: true,
+      loop: true,
+      fadeOut: false,
+      speed: 1.0,
+      aspect: '16:9',
+      plate: 'dark',
+      safeZones: false,
+
+      // Intro dock settings
+      afterReveal: 'dock',     // 'dock' | 'center'
+      dockSizePct: 30,         // 18..48%
+      cornerMargin: 'standard',// 'compact' | 'standard' | 'reels'
+      showTitleGuide: false,
+
+      // Sound design settings
+      soundPack: 'crystal',    // crystal | celesta | marimba | velvet | broadcast | muted
+      volume: 0.80,
+      reverbWet: 0.45,
+
+      lastTs: null,
+      exporting: false,
+    };
+
+    const isIntroMode = (m) => m.startsWith('intro-');
+
+    const MODES = {
+      'intro-baseline': {
+        duration: 3.00,
+        lockTime: 0.46,
+        dockTime: 1.12,
+        phases: [
+          { name: 'Baseline reveal', start: 0.00, end: 0.62 },
+          { name: 'Read hold', start: 0.62, end: 1.10 },
+          { name: 'Top-left glide', start: 1.10, end: 1.82 },
+          { name: 'Docked hold', start: 1.82, end: 3.00 },
+        ],
+      },
+      'intro-slit-beam': {
+        duration: 3.00,
+        lockTime: 0.56,
+        dockTime: 1.16,
+        phases: [
+          { name: 'Beam sweep', start: 0.00, end: 0.68 },
+          { name: 'Read hold', start: 0.68, end: 1.14 },
+          { name: 'Top-left glide', start: 1.14, end: 1.84 },
+          { name: 'Docked hold', start: 1.84, end: 3.00 },
+        ],
+      },
+      'intro-kerning': {
+        duration: 3.00,
+        lockTime: 0.52,
+        dockTime: 1.14,
+        phases: [
+          { name: 'Kerning pull', start: 0.00, end: 0.66 },
+          { name: 'Read hold', start: 0.66, end: 1.12 },
+          { name: 'Top-left glide', start: 1.12, end: 1.84 },
+          { name: 'Docked hold', start: 1.84, end: 3.00 },
+        ],
+      },
+      'intro-split-shutter': {
+        duration: 3.00,
+        lockTime: 0.54,
+        dockTime: 1.16,
+        phases: [
+          { name: 'Shutter snap', start: 0.00, end: 0.68 },
+          { name: 'Read hold', start: 0.68, end: 1.14 },
+          { name: 'Top-left glide', start: 1.14, end: 1.84 },
+          { name: 'Docked hold', start: 1.84, end: 3.00 },
+        ],
+      },
+      'intro-wave': {
+        duration: 3.00,
+        lockTime: 0.60,
+        dockTime: 1.18,
+        phases: [
+          { name: 'Wave cascade', start: 0.00, end: 0.72 },
+          { name: 'Read hold', start: 0.72, end: 1.16 },
+          { name: 'Top-left glide', start: 1.16, end: 1.86 },
+          { name: 'Docked hold', start: 1.86, end: 3.00 },
+        ],
+      },
+      'intro-editorial': {
+        duration: 3.00,
+        lockTime: 0.54,
+        dockTime: 1.16,
+        phases: [
+          { name: 'Diagonal sweep', start: 0.00, end: 0.68 },
+          { name: 'Read hold', start: 0.68, end: 1.14 },
+          { name: 'Top-left glide', start: 1.14, end: 1.84 },
+          { name: 'Docked hold', start: 1.84, end: 3.00 },
+        ],
+      },
+      'outro-tittle': {
+        duration: 2.80,
+        lockTime: 1.72,
+        dockTime: 1.20,
+        phases: [
+          { name: 'Entry', start: 0.00, end: 0.44 },
+          { name: 'Hold', start: 0.44, end: 1.20 },
+          { name: 'Tuck & arc', start: 1.20, end: 1.72 },
+          { name: 'Stamp', start: 1.72, end: 2.06 },
+          { name: 'End hold', start: 2.06, end: 2.80 },
+        ],
+      },
+      'outro-magnetic': {
+        duration: 2.00,
+        lockTime: 1.14,
+        dockTime: 0.72,
+        phases: [
+          { name: 'Entry', start: 0.00, end: 0.30 },
+          { name: 'Hold', start: 0.30, end: 0.72 },
+          { name: 'Magnetic pull', start: 0.72, end: 1.14 },
+          { name: 'Ripple', start: 1.14, end: 1.46 },
+          { name: 'End hold', start: 1.46, end: 2.00 },
+        ],
+      },
+      'outro-slit': {
+        duration: 2.40,
+        lockTime: 1.48,
+        dockTime: 0.94,
+        phases: [
+          { name: 'Entry', start: 0.00, end: 0.40 },
+          { name: 'Hold', start: 0.40, end: 0.94 },
+          { name: 'Slit fold', start: 0.94, end: 1.48 },
+          { name: 'Stamp', start: 1.48, end: 1.82 },
+          { name: 'End hold', start: 1.82, end: 2.40 },
+        ],
+      },
+      'reveal-unfold': {
+        duration: 2.60,
+        lockTime: 0.88,
+        dockTime: 0.30,
+        phases: [
+          { name: 'Favicon pop', start: 0.00, end: 0.30 },
+          { name: 'Unfold', start: 0.30, end: 0.88 },
+          { name: 'Dot lock', start: 0.88, end: 1.14 },
+          { name: 'Wordmark hold', start: 1.14, end: 2.60 },
+        ],
+      },
+    };
+
+    // =========================================================================
+    // 5. STUDIO-GRADE PROCEDURAL WEB AUDIO ENGINE (CHIMES + CONVOLUTION REVERB)
+    // =========================================================================
+    let liveAudioCtx = null;
+    let activeCycleNodes = [];
+
+    function getLiveAudioCtx() {
+      if (!liveAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) liveAudioCtx = new AC();
+      }
+      if (liveAudioCtx && liveAudioCtx.state === 'suspended') {
+        liveAudioCtx.resume().catch(() => {});
+      }
+      return liveAudioCtx;
+    }
+
+    function stopActiveLiveAudio() {
+      activeCycleNodes.forEach(n => {
+        try { n.stop(); } catch {}
+        try { n.disconnect(); } catch {}
+      });
+      activeCycleNodes = [];
+    }
+
+    /**
+     * Generates a smooth 2.4s stereo algorithmic impulse response with early reflections
+     * (14ms, 27ms, 41ms), pink-damped exponential tail, and stereo decorrelation.
+     */
+    function createStudioImpulseResponse(ctx, duration = 2.4) {
+      const sr = ctx.sampleRate;
+      const len = Math.floor(sr * duration);
+      const buffer = ctx.createBuffer(2, len, sr);
+      const earlyMs = [
+        { ms: 14, gL: 0.42, gR: 0.28 },
+        { ms: 27, gL: 0.24, gR: 0.38 },
+        { ms: 41, gL: 0.30, gR: 0.20 },
+      ];
+
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buffer.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const white = Math.random() * 2 - 1;
+          // Gentle pinking filter for lush warm shimmer
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          const pink = b0 + b1 + b2 + white * 0.02;
+          // Progressive high-frequency damping over time
+          const damp = 0.18 + 0.65 * Math.exp(-t * 1.4);
+          lp = lp + damp * (pink - lp);
+          const env = Math.pow(1 - i / len, 2.6) * Math.exp(-t * 2.2);
+          data[i] = lp * env * 1.35;
+        }
+        // Inject discrete early reflections
+        for (const er of earlyMs) {
+          const idx = Math.floor((er.ms / 1000) * sr);
+          if (idx < len) data[idx] += (ch === 0 ? er.gL : er.gR) * 0.45;
+        }
+      }
+      return buffer;
+    }
+
+    function createMasterChain(ctx, dest, volume, reverbWet) {
+      const master = ctx.createGain();
+      master.gain.value = clamp(volume, 0, 1);
+
+      const airEQ = ctx.createBiquadFilter();
+      airEQ.type = 'highshelf';
+      airEQ.frequency.value = 6500;
+      airEQ.gain.value = 2.2;
+
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -10;
+      comp.knee.value = 12;
+      comp.ratio.value = 3.5;
+      comp.attack.value = 0.005;
+      comp.release.value = 0.18;
+
+      const dryGain = ctx.createGain();
+      dryGain.gain.value = 1.0 - reverbWet * 0.25;
+
+      const wetGain = ctx.createGain();
+      wetGain.gain.value = reverbWet * 0.85;
+
+      const convolver = ctx.createConvolver();
+      convolver.buffer = createStudioImpulseResponse(ctx, 2.4);
+
+      const bus = ctx.createGain();
+      bus.connect(dryGain);
+      bus.connect(convolver);
+      convolver.connect(wetGain);
+      dryGain.connect(airEQ);
+      wetGain.connect(airEQ);
+      airEQ.connect(comp);
+      comp.connect(master);
+      master.connect(dest);
+
+      return bus;
+    }
+
+    function createPinkNoiseBuffer(ctx, dur) {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.996 * b0 + w * 0.04;
+          b1 = 0.980 * b1 + w * 0.05;
+          b2 = 0.940 * b2 + w * 0.06;
+          d[i] = (b0 + b1 + b2) * 0.45;
+        }
+      }
+      return buf;
+    }
+
+    function playVelvetSwell(ctx, bus, t0, dur, peakGain, fStart, fPeak, fEnd, trackNodes) {
+      const src = ctx.createBufferSource();
+      src.buffer = createPinkNoiseBuffer(ctx, dur + 0.08);
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'lowpass';
+      filt.Q.value = 1.2;
+      filt.frequency.setValueAtTime(fStart, t0);
+      filt.frequency.exponentialRampToValueAtTime(fPeak, t0 + dur * 0.45);
+      filt.frequency.exponentialRampToValueAtTime(fEnd, t0 + dur);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(peakGain, t0 + dur * 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      src.connect(filt); filt.connect(g); g.connect(bus);
+      src.start(t0); src.stop(t0 + dur + 0.05);
+      if (trackNodes) trackNodes.push(src);
+    }
+
+    function playGlassPartial(ctx, bus, freq, t0, dur, gainVal, panVal, detuneCents, trackNodes) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      osc.detune.setValueAtTime(detuneCents, t0);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      if (ctx.createStereoPanner) {
+        const pan = ctx.createStereoPanner();
+        pan.pan.setValueAtTime(panVal, t0);
+        osc.connect(g); g.connect(pan); pan.connect(bus);
+      } else {
+        osc.connect(g); g.connect(bus);
+      }
+      osc.start(t0); osc.stop(t0 + dur + 0.04);
+      if (trackNodes) trackNodes.push(osc);
+    }
+
+    function playBellNote(ctx, bus, freq, t0, dur, gainVal, panVal, trackNodes) {
+      // Fundamental + stereo ±4 cent chorus + bell overtone partials (2.0x, 3.01x)
+      playGlassPartial(ctx, bus, freq, t0, dur, gainVal * 0.55, panVal - 0.18, -4, trackNodes);
+      playGlassPartial(ctx, bus, freq, t0, dur, gainVal * 0.55, panVal + 0.18, 4, trackNodes);
+      playGlassPartial(ctx, bus, freq * 2.0, t0, dur * 0.62, gainVal * 0.22, panVal, 2, trackNodes);
+      playGlassPartial(ctx, bus, freq * 3.01, t0, dur * 0.34, gainVal * 0.09, -panVal * 0.5, -3, trackNodes);
+    }
+
+    function playMarimbaNote(ctx, bus, freq, t0, dur, gainVal, panVal, trackNodes) {
+      playGlassPartial(ctx, bus, freq, t0, dur, gainVal * 0.85, panVal, 0, trackNodes);
+      // Damped 4th-harmonic wooden strike transient
+      playGlassPartial(ctx, bus, freq * 3.98, t0, 0.045, gainVal * 0.38, panVal, 0, trackNodes);
+    }
+
+    function playWarmSub(ctx, bus, freqStart, freqEnd, t0, dur, gainVal, trackNodes) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freqStart, t0);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + dur * 0.65);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+      osc.connect(g); g.connect(bus);
+      osc.start(t0); osc.stop(t0 + dur + 0.04);
+      if (trackNodes) trackNodes.push(osc);
+    }
+
+    /**
+     * Single deterministic scheduler used for Live Playback, WebM Audio Mix, and 48kHz WAV Export
+     */
+    function scheduleSoundPack(ctx, dest, pack, modeKey, t0, dockEnabled, volume, reverbWet, trackNodes = null) {
+      if (pack === 'muted' || volume <= 0.001) return;
+
+      const bus = createMasterChain(ctx, dest, volume, reverbWet);
+      const cfg = MODES[modeKey] || MODES['intro-baseline'];
+      const tLock = t0 + cfg.lockTime;
+      const tDock = t0 + cfg.dockTime;
+      const hasDock = isIntroMode(modeKey) ? dockEnabled : true;
+
+      if (pack === 'crystal') {
+        // 1. Velvet lowpass-swept pink-noise swell
+        playVelvetSwell(ctx, bus, t0, 0.42, 0.11, 180, 1450, 260, trackNodes);
+        // 2. Shimmering multi-partial stereo glass chime chord (D5, A5, E6 staggered across 70ms)
+        playBellNote(ctx, bus, 587.33, t0 + 0.04, 1.35, 0.24, -0.25, trackNodes);
+        playBellNote(ctx, bus, 880.00, t0 + 0.075, 1.45, 0.22, 0.25, trackNodes);
+        playBellNote(ctx, bus, 1318.51, t0 + 0.11, 1.55, 0.17, 0.0, trackNodes);
+        // 3. Bright crystalline bell ping (F#6 + warm octave tail) on i-dot lock
+        playBellNote(ctx, bus, 1479.98, tLock, 1.30, 0.26, 0.12, trackNodes);
+        playGlassPartial(ctx, bus, 739.99, tLock, 1.25, 0.14, -0.12, 0, trackNodes);
+        // 4. Whisper-soft airy silk glide during top-left dock / transform
+        if (hasDock) {
+          playVelvetSwell(ctx, bus, tDock, 0.56, 0.065, 320, 2200, 420, trackNodes);
+        }
+      } else if (pack === 'celesta') {
+        // 1. Deep warm harmonic bass bloom (D3 + A3)
+        playWarmSub(ctx, bus, 146.83, 146.83, t0, 1.30, 0.20, trackNodes);
+        playGlassPartial(ctx, bus, 220.00, t0 + 0.02, 1.25, 0.14, 0, 0, trackNodes);
+        // 2. Celesta bell arpeggio with delicate mallet transient
+        [587.33, 739.99, 880.00, 1174.66].forEach((f, i) => {
+          playBellNote(ctx, bus, f, t0 + 0.03 + i * 0.055, 1.15, 0.18, (i - 1.5) * 0.22, trackNodes);
+        });
+        // 3. Resonant high celesta resolve on lock
+        playBellNote(ctx, bus, 1479.98, tLock, 1.35, 0.25, 0, trackNodes);
+        if (hasDock) {
+          playVelvetSwell(ctx, bus, tDock, 0.52, 0.055, 240, 1400, 300, trackNodes);
+        }
+      } else if (pack === 'marimba') {
+        // 1. Warm sub-bass thump + organic wooden marimba chord
+        playWarmSub(ctx, bus, 96, 44, t0, 0.28, 0.28, trackNodes);
+        playMarimbaNote(ctx, bus, 293.66, t0 + 0.02, 0.52, 0.24, -0.25, trackNodes);
+        playMarimbaNote(ctx, bus, 440.00, t0 + 0.06, 0.52, 0.22, 0.22, trackNodes);
+        playMarimbaNote(ctx, bus, 587.33, t0 + 0.10, 0.58, 0.20, 0.0, trackNodes);
+        // 2. Crisp tactile ceramic/wood tap on i-dot lock
+        playMarimbaNote(ctx, bus, 1174.66, tLock, 0.36, 0.28, 0.08, trackNodes);
+        // 3. Smooth felt whoosh on dock
+        if (hasDock) {
+          playVelvetSwell(ctx, bus, tDock, 0.48, 0.075, 180, 960, 220, trackNodes);
+        }
+      } else if (pack === 'velvet') {
+        // 1. Lush detuned soft-attack D major 9th pad through 12dB lowpass sweep
+        const padNotes = [293.66, 369.99, 440.00, 554.37, 659.25];
+        const padFilter = ctx.createBiquadFilter();
+        padFilter.type = 'lowpass';
+        padFilter.Q.value = 1.4;
+        padFilter.frequency.setValueAtTime(260, t0);
+        padFilter.frequency.exponentialRampToValueAtTime(2400, t0 + 0.65);
+        padFilter.frequency.exponentialRampToValueAtTime(620, t0 + 1.85);
+        padFilter.connect(bus);
+
+        padNotes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, t0);
+          osc.detune.setValueAtTime((idx % 2 === 0 ? -6 : 6), t0);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.085, t0 + 0.22);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.85);
+          osc.connect(g); g.connect(padFilter);
+          osc.start(t0); osc.stop(t0 + 1.90);
+          if (trackNodes) trackNodes.push(osc);
+        });
+        // 2. Glassy plucked harmonic chime on lock
+        playBellNote(ctx, bus, 1318.51, tLock, 1.25, 0.22, 0.14, trackNodes);
+        if (hasDock) {
+          playVelvetSwell(ctx, bus, tDock, 0.56, 0.06, 360, 1950, 380, trackNodes);
+        }
+      } else if (pack === 'broadcast') {
+        // Understated, repeat-safe subtle acoustics
+        playWarmSub(ctx, bus, 88, 42, t0, 0.18, 0.16, trackNodes);
+        playMarimbaNote(ctx, bus, 987.77, tLock, 0.16, 0.16, 0, trackNodes);
+        if (hasDock) {
+          playVelvetSwell(ctx, bus, tDock, 0.44, 0.04, 240, 1100, 260, trackNodes);
+        }
+      }
+    }
+
+    function triggerLiveSoundCycle() {
+      stopActiveLiveAudio();
+      if (state.soundPack === 'muted' || state.volume <= 0.001) return;
+      const ctx = getLiveAudioCtx();
+      if (!ctx || ctx.state !== 'running') return;
+      scheduleSoundPack(
+        ctx,
+        ctx.destination,
+        state.soundPack,
+        state.mode,
+        ctx.currentTime + 0.01,
+        state.afterReveal === 'dock',
+        state.volume,
+        state.reverbWet,
+        activeCycleNodes
+      );
+    }
+
+    function auditionCurrentSound() {
+      const ctx = getLiveAudioCtx();
+      if (!ctx) return;
+      if (state.soundPack === 'muted') {
+        showToast('Sound pack is set to Muted');
+        return;
+      }
+      stopActiveLiveAudio();
+      scheduleSoundPack(
+        ctx,
+        ctx.destination,
+        state.soundPack,
+        'intro-baseline',
+        ctx.currentTime + 0.02,
+        true,
+        state.volume,
+        state.reverbWet,
+        activeCycleNodes
+      );
+    }
+
+    function encodeWav(audioBuffer) {
+      const numCh = audioBuffer.numberOfChannels;
+      const sr = audioBuffer.sampleRate;
+      const n = audioBuffer.length;
+      const dataSize = n * numCh * 2;
+      const buf = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buf);
+      const str = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+
+      str(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      str(8, 'WAVE');
+      str(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numCh, true);
+      view.setUint32(24, sr, true);
+      view.setUint32(28, sr * numCh * 2, true);
+      view.setUint16(32, numCh * 2, true);
+      view.setUint16(34, 16, true);
+      str(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      let off = 44;
+      for (let i = 0; i < n; i++) {
+        for (let c = 0; c < numCh; c++) {
+          const s = clamp(audioBuffer.getChannelData(c)[i], -1, 1);
+          view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+      }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function exportWavStem() {
+      const cfg = MODES[state.mode];
+      const sr = 48000;
+      const offCtx = new OfflineAudioContext(2, Math.ceil((cfg.duration + 0.8) * sr), sr);
+      scheduleSoundPack(
+        offCtx,
+        offCtx.destination,
+        state.soundPack,
+        state.mode,
+        0.02,
+        state.afterReveal === 'dock',
+        state.volume,
+        state.reverbWet
+      );
+      const rendered = await offCtx.startRendering();
+      const blob = encodeWav(rendered);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `seminara-${state.mode}-${state.soundPack}.wav`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported 48kHz stereo SFX stem (.wav)');
+    }
+
+    // =========================================================================
+    // 6. 2X RETINA CANVAS RENDERER (10 MODES)
+    // =========================================================================
+    function getLogicalDims(aspect) {
+      if (aspect === '9:16') return { w: 540, h: 960 };
+      if (aspect === '1:1') return { w: 720, h: 720 };
+      return { w: 960, h: 540 };
+    }
+
+    function getExportDims(aspect) {
+      if (aspect === '9:16') return { w: 1080, h: 1920 };
+      if (aspect === '1:1') return { w: 1080, h: 1080 };
+      return { w: 1920, h: 1080 };
+    }
+
+    function getDockLayout(W, H, aspect, marginMode, dockSizePct, wmW, wmH) {
+      let mx = 0.055, my = 0.075;
+      if (marginMode === 'compact') {
+        mx = aspect === '9:16' ? 0.055 : 0.036;
+        my = aspect === '9:16' ? 0.085 : 0.048;
+      } else if (marginMode === 'standard') {
+        mx = aspect === '9:16' ? 0.075 : 0.055;
+        my = aspect === '9:16' ? 0.125 : 0.075;
+      } else {
+        mx = aspect === '9:16' ? 0.085 : 0.075;
+        my = aspect === '9:16' ? 0.185 : 0.105;
+      }
+      const sc = dockSizePct / 100;
+      return { dockX: W * mx, dockY: H * my, dockW: wmW * sc, dockH: wmH * sc };
+    }
+
+    function drawBackgroundPlate(ctx, W, H, plate, t, dim) {
+      ctx.clearRect(0, 0, W, H);
+      if (plate === 'dark') {
+        ctx.fillStyle = '#0A0C10';
+        ctx.fillRect(0, 0, W, H);
+      } else if (plate === 'light') {
+        ctx.fillStyle = '#F7F8FA';
+        ctx.fillRect(0, 0, W, H);
+      } else if (plate === 'video') {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#0D1323');
+        g.addColorStop(0.5, '#16203B');
+        g.addColorStop(1, '#090C16');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const x1 = W * (0.26 + Math.sin(t * 0.65) * 0.05);
+        const y1 = H * (0.32 + Math.cos(t * 0.55) * 0.05);
+        const g1 = ctx.createRadialGradient(x1, y1, 0, x1, y1, Math.max(W, H) * 0.42);
+        g1.addColorStop(0, 'rgba(35, 98, 240, 0.24)');
+        g1.addColorStop(1, 'rgba(35, 98, 240, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const x2 = W * (0.76 + Math.cos(t * 0.45) * 0.06);
+        const y2 = H * (0.70 + Math.sin(t * 0.6) * 0.05);
+        const g2 = ctx.createRadialGradient(x2, y2, 0, x2, y2, Math.max(W, H) * 0.44);
+        g2.addColorStop(0, 'rgba(99, 102, 241, 0.16)');
+        g2.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = `rgba(0, 0, 0, ${dim.toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawGuides(ctx, W, H, dockInfo) {
+      if (isIntroMode(state.mode) && state.afterReveal === 'dock' && state.showTitleGuide) {
+        const isLight = state.plate === 'light';
+        ctx.save();
+        ctx.strokeStyle = isLight ? 'rgba(17, 24, 39, 0.18)' : 'rgba(243, 244, 246, 0.16)';
+        ctx.fillStyle = isLight ? 'rgba(17, 24, 39, 0.04)' : 'rgba(243, 244, 246, 0.03)';
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 1.2;
+        const bw = state.aspect === '9:16' ? W * 0.78 : W * 0.62;
+        const bh = state.aspect === '9:16' ? H * 0.24 : H * 0.34;
+        const bx = (W - bw) / 2;
+        const by = Math.max(dockInfo.dockY + dockInfo.dockH + H * 0.08, (H - bh) / 2 + H * 0.03);
+        roundedRectPath(ctx, bx, by, bw, bh, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.fillStyle = isLight ? 'rgba(17, 24, 39, 0.42)' : 'rgba(243, 244, 246, 0.40)';
+        ctx.font = `500 ${Math.round(Math.max(12, Math.min(W, H) * 0.025))}px Inter, -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Title / main video composition area', W / 2, by + bh / 2);
+        ctx.restore();
+      }
+
+      if (state.safeZones) {
+        ctx.save();
+        if (state.aspect === '16:9') {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(W * 0.055, H * 0.06, W * 0.89, H * 0.88);
+        } else if (state.aspect === '9:16') {
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+          ctx.fillRect(0, 0, W, H * 0.14);
+          ctx.fillRect(0, H * 0.78, W, H * 0.22);
+          ctx.fillRect(W * 0.82, H * 0.42, W * 0.18, H * 0.36);
+        } else {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+          ctx.setLineDash([5, 5]);
+          ctx.strokeRect(W * 0.08, H * 0.08, W * 0.84, H * 0.84);
+        }
+
+        if (isIntroMode(state.mode) && state.afterReveal === 'dock') {
+          ctx.strokeStyle = 'rgba(35, 98, 240, 0.75)';
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(dockInfo.dockX, dockInfo.dockY, dockInfo.dockW, dockInfo.dockH);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawFrame(ctx, W, H, modeKey, t, plate, includeGuides = false) {
+      if (!assets.glyphs.length || !assets.iDot || !assets.fullWordmark || !assets.favicon) return;
+
+      const cfg = MODES[modeKey];
+      const dur = cfg.duration;
+      const ct = clamp(t, 0, dur);
+
+      const targetW = state.aspect === '9:16' ? W * 0.76 : state.aspect === '1:1' ? W * 0.64 : W * 0.52;
+      const wmScale = targetW / assets.contentW;
+      const wmW = assets.contentW * wmScale;
+      const wmH = assets.contentH * wmScale;
+      const wmX = (W - wmW) / 2;
+      const wmY = (H - wmH) / 2;
+      const dockInfo = getDockLayout(W, H, state.aspect, state.cornerMargin, state.dockSizePct, wmW, wmH);
+
+      let masterAlpha = 1;
+      if (state.fadeOut) masterAlpha *= (1 - easeOutCubic(norm(ct, dur - 0.28, dur)));
+
+      // =======================================================================
+      // 6 FULL-WORDMARK INTRO MODES
+      // =======================================================================
+      if (isIntroMode(modeKey)) {
+        const dockStart = cfg.dockTime;
+        const dockEnd = dockStart + 0.70;
+        const doDock = state.afterReveal === 'dock';
+        const videoDim = lerp(0.24, 0.44, easeOutCubic(norm(ct, 0, 0.45))) * (doDock ? (1 - 0.35 * easeInOutQuart(norm(ct, dockStart, dockEnd))) : 1);
+
+        drawBackgroundPlate(ctx, W, H, plate, ct, videoDim);
+        ctx.save();
+        ctx.globalAlpha = masterAlpha;
+
+        if (ct >= dockStart && doDock) {
+          // Rigid locked glide + scale to top-left with ZERO overshoot
+          const p = norm(ct, dockStart, dockEnd);
+          const e = easeInOutQuart(p);
+          const ctrlX = lerp(wmX, dockInfo.dockX, 0.38);
+          const ctrlY = lerp(wmY, dockInfo.dockY, 0.68);
+          const cx = quadBezier(wmX, ctrlX, dockInfo.dockX, e);
+          const cy = quadBezier(wmY, ctrlY, dockInfo.dockY, e);
+          const cw = lerp(wmW, dockInfo.dockW, e);
+          const ch = lerp(wmH, dockInfo.dockH, e);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(assets.fullWordmark.canvas, cx, cy, cw, ch);
+        } else {
+          const dot = assets.iDot;
+          const dotCX = wmX + dot.cx * wmScale;
+          const dotCY = wmY + dot.cy * wmScale;
+          const dotW = dot.w * wmScale;
+          const dotH = dot.h * wmScale;
+
+          if (modeKey === 'intro-baseline') {
+            // 1. Baseline & dot lock
+            const bodyE = easeOutExpo(norm(ct, 0, 0.52));
+            const riseY = lerp(wmH * 1.08, 0, bodyE);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, W, wmY + wmH + 2);
+            ctx.clip();
+            assets.glyphs.forEach(g => {
+              ctx.drawImage(g.canvas, wmX + g.x * wmScale, wmY + g.y * wmScale + riseY, g.w * wmScale, g.h * wmScale);
+            });
+            ctx.restore();
+
+            if (ct >= 0.14) {
+              const pDot = norm(ct, 0.14, 0.62);
+              const sp = backOutSpring(pDot, 0.60, 18.0);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(pDot / 0.16, 0, 1);
+              ctx.translate(dotCX, dotCY + lerp(-wmH * 0.36, 0, sp));
+              ctx.rotate(lerp(13, 0, sp) * Math.PI / 180);
+              ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+              ctx.restore();
+            }
+          } else if (modeKey === 'intro-slit-beam') {
+            // 2. Slit-beam reveal along exact e/a crossbar axis
+            const pBeam = norm(ct, 0, 0.56);
+            const beamE = easeOutExpo(pBeam);
+            const beamX = lerp(wmX - 24, wmX + wmW + 24, beamE);
+            const crossbarY = wmY + wmH * assets.crossbarRatio;
+
+            assets.glyphs.forEach(g => {
+              const gx = wmX + g.x * wmScale;
+              const gy = wmY + g.y * wmScale;
+              const gw = g.w * wmScale;
+              const gh = g.h * wmScale;
+              const gcx = gx + gw / 2;
+              const localP = clamp((beamX - (gx - 18)) / Math.max(24, gw * 1.35), 0, 1);
+              if (localP <= 0.005) return;
+              const e = easeOutCubic(localP);
+              const sc = lerp(0.94, 1.0, e);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * e;
+              ctx.translate(gcx, gy + gh / 2);
+              ctx.scale(sc, sc);
+              ctx.drawImage(g.canvas, -gw / 2, -gh / 2, gw, gh);
+              ctx.restore();
+            });
+
+            // Cobalt-white laser slit beam
+            const beamAlpha = Math.sin(pBeam * Math.PI);
+            if (beamAlpha > 0.02) {
+              ctx.save();
+              const grad = ctx.createLinearGradient(beamX - wmW * 0.28, crossbarY, beamX + 12, crossbarY);
+              grad.addColorStop(0, 'rgba(35, 98, 240, 0)');
+              grad.addColorStop(0.7, `rgba(96, 165, 250, ${(0.85 * beamAlpha).toFixed(3)})`);
+              grad.addColorStop(1, `rgba(255, 255, 255, ${(0.95 * beamAlpha).toFixed(3)})`);
+              ctx.fillStyle = grad;
+              ctx.fillRect(beamX - wmW * 0.28, crossbarY - 1.5, wmW * 0.28 + 12, 3);
+              ctx.restore();
+            }
+
+            // i-dot snaps in cleanly as beam passes center
+            const pDot = norm(ct, 0.36, 0.68);
+            if (pDot > 0) {
+              const sp = backOutSpring(pDot, 0.58, 18.0);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(pDot / 0.2, 0, 1);
+              ctx.translate(dotCX, dotCY);
+              ctx.scale(sp, sp);
+              ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+              ctx.restore();
+            }
+          } else if (modeKey === 'intro-kerning') {
+            // 3. Breathing kerning
+            const p = norm(ct, 0, 0.62);
+            const e = easeOutExpo(p);
+            const blurPx = (1 - e) * 6;
+            const centerRef = assets.contentW / 2;
+
+            ctx.save();
+            if (blurPx > 0.25) ctx.filter = `blur(${blurPx.toFixed(1)}px)`;
+            ctx.globalAlpha = masterAlpha * clamp(p / 0.22, 0, 1);
+
+            assets.glyphs.forEach(g => {
+              const distFromCenter = g.cx - centerRef;
+              const offset = distFromCenter * 0.32 * (1 - e) * wmScale;
+              ctx.drawImage(g.canvas, wmX + g.x * wmScale + offset, wmY + g.y * wmScale, g.w * wmScale, g.h * wmScale);
+            });
+
+            // i-dot rotates from 0 deg into its signature tilt
+            const dotOffset = (dot.cx - centerRef) * 0.32 * (1 - e) * wmScale;
+            ctx.save();
+            ctx.translate(dotCX + dotOffset, dotCY);
+            ctx.rotate(lerp(-dot.angleDeg, 0, easeOutCubic(norm(ct, 0.16, 0.66))) * Math.PI / 180);
+            ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+            ctx.restore();
+            ctx.restore();
+          } else if (modeKey === 'intro-split-shutter') {
+            // 4. Split-shutter assembly along crossbar axis
+            const p = norm(ct, 0, 0.56);
+            const e = easeOutExpo(p);
+            const slide = lerp(wmW * 0.16, 0, e);
+            const splitY = wmY + wmH * assets.crossbarRatio;
+            const alpha = clamp(p / 0.25, 0, 1);
+
+            ctx.save();
+            ctx.globalAlpha = masterAlpha * alpha;
+            // Top half slides in from left
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, W, splitY);
+            ctx.clip();
+            assets.glyphs.forEach(g => {
+              ctx.drawImage(g.canvas, wmX + g.x * wmScale - slide, wmY + g.y * wmScale, g.w * wmScale, g.h * wmScale);
+            });
+            ctx.restore();
+
+            // Bottom half slides in from right
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, splitY, W, H - splitY);
+            ctx.clip();
+            assets.glyphs.forEach(g => {
+              ctx.drawImage(g.canvas, wmX + g.x * wmScale + slide, wmY + g.y * wmScale, g.w * wmScale, g.h * wmScale);
+            });
+            ctx.restore();
+            ctx.restore();
+
+            // i-dot pop
+            const pDot = norm(ct, 0.34, 0.68);
+            if (pDot > 0) {
+              const sp = backOutSpring(pDot, 0.56, 18.0);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(pDot / 0.18, 0, 1);
+              ctx.translate(dotCX, dotCY);
+              ctx.scale(sp, sp);
+              ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+              ctx.restore();
+            }
+          } else if (modeKey === 'intro-wave') {
+            // 5. Wave cascade (staggered per-glyph rise with micro stretch-to-settle)
+            const count = assets.glyphs.length;
+            assets.glyphs.forEach((g, idx) => {
+              const st = idx * 0.036;
+              const lp = norm(ct, st, st + 0.42);
+              if (lp <= 0) return;
+              const e = easeOutExpo(lp);
+              const dy = lerp(wmH * 0.58, 0, e);
+              const stretchY = 1 + Math.sin(lp * Math.PI) * 0.14;
+              const gx = wmX + g.x * wmScale;
+              const gy = wmY + g.y * wmScale + dy;
+              const gw = g.w * wmScale;
+              const gh = g.h * wmScale;
+
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(lp / 0.25, 0, 1);
+              ctx.translate(gx + gw / 2, gy + gh);
+              ctx.scale(1, stretchY);
+              ctx.drawImage(g.canvas, -gw / 2, -gh, gw, gh);
+              ctx.restore();
+            });
+
+            const pDot = norm(ct, 0.38, 0.72);
+            if (pDot > 0) {
+              const sp = backOutSpring(pDot, 0.56, 17.5);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(pDot / 0.18, 0, 1);
+              ctx.translate(dotCX, dotCY + lerp(-wmH * 0.32, 0, sp));
+              ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+              ctx.restore();
+            }
+          } else if (modeKey === 'intro-editorial') {
+            // 6. Editorial diagonal sweep + 24px horizontal track-in
+            const p = norm(ct, 0, 0.58);
+            const e = easeOutExpo(p);
+            const trackX = lerp(-24, 0, e);
+            const sweepX = lerp(wmX - wmH * 0.6, wmX + wmW + wmH * 0.6, e);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(sweepX + wmH * 0.35, 0);
+            ctx.lineTo(sweepX - wmH * 0.35, H);
+            ctx.lineTo(0, H);
+            ctx.closePath();
+            ctx.clip();
+
+            assets.glyphs.forEach(g => {
+              ctx.drawImage(g.canvas, wmX + g.x * wmScale + trackX, wmY + g.y * wmScale, g.w * wmScale, g.h * wmScale);
+            });
+            ctx.restore();
+
+            const pDot = norm(ct, 0.32, 0.68);
+            if (pDot > 0) {
+              const sp = backOutSpring(pDot, 0.60, 17.0);
+              ctx.save();
+              ctx.globalAlpha = masterAlpha * clamp(pDot / 0.2, 0, 1);
+              ctx.translate(dotCX + trackX * 0.3, dotCY);
+              ctx.rotate(lerp(45, 0, sp) * Math.PI / 180);
+              ctx.scale(sp, sp);
+              ctx.drawImage(dot.canvas, -dotW / 2, -dotH / 2, dotW, dotH);
+              ctx.restore();
+            }
+          }
+        }
+
+        ctx.restore();
+        if (includeGuides) drawGuides(ctx, W, H, dockInfo);
+        return;
+      }
+
+      // =======================================================================
+      // 4 OUTRO & REVEAL MODES
+      // =======================================================================
+      const sg = assets.sGlyph;
+      const dot = assets.iDot;
+      const em = assets.eminara;
+      const fav = assets.favicon;
+
+      const sRestX = wmX + sg.x * wmScale;
+      const sRestY = wmY + sg.y * wmScale;
+      const sRestW = sg.w * wmScale;
+      const sRestH = sg.h * wmScale;
+      const sRestCX = sRestX + sRestW / 2;
+      const sRestCY = sRestY + sRestH / 2;
+
+      const dotRestCX = wmX + dot.cx * wmScale;
+      const dotRestCY = wmY + dot.cy * wmScale;
+      const dotRestW = dot.w * wmScale;
+      const dotRestH = dot.h * wmScale;
+      const dotBaseSize = Math.min(dotRestW, dotRestH) * 0.82;
+
+      const emRestX = wmX + em.x * wmScale;
+      const emRestY = wmY + em.y * wmScale;
+      const emRestW = em.w * wmScale;
+      const emRestH = em.h * wmScale;
+
+      const favSize = Math.max(sRestH * 1.56, Math.min(W, H) * 0.24);
+      const favRadius = favSize * (fav.radiusRatio || 0.20);
+      const centerX = W / 2;
+      const centerY = H / 2;
+      const sFavScale = (favSize * 0.64) / Math.max(1, sRestH);
+
+      let videoDim = 0.42;
+      let baselineClip = false;
+      let sCX = sRestCX, sCY = sRestCY, sScaleX = 1, sScaleY = 1;
+      let emTx = 0, emTy = 0, emScaleX = 1, emOpacity = 1;
+      let slitFold = 0, blurStrength = 0;
+
+      let tileCX = dotRestCX, tileCY = dotRestCY;
+      let tileSize = dotBaseSize, tileRadius = 0, tileRotDeg = dot.angleDeg;
+      let tileActive = false, dotOpacity = 1, favCrossfade = 0;
+
+      if (modeKey === 'outro-tittle') {
+        videoDim = lerp(0.18, 0.48, easeOutCubic(norm(ct, 0, 0.44)));
+        if (ct < 0.44) {
+          baselineClip = true;
+          const rise = lerp(wmH * 1.15, 0, easeOutExpo(norm(ct, 0, 0.44)));
+          sCY = sRestCY + rise; emTy = rise; tileCY = dotRestCY + rise;
+        } else if (ct >= 1.20 && ct < 1.72) {
+          const p = norm(ct, 1.20, 1.72);
+          const e = easeInOutQuart(p);
+          sCX = lerp(sRestCX, centerX, e); sCY = lerp(sRestCY, centerY, e);
+          const sc = lerp(1, sFavScale, e); sScaleX = sc; sScaleY = sc;
+          emTx = -(emRestX - sRestCX + emRestW * 0.85) * e;
+          emOpacity = 1 - clamp((p - 0.72) / 0.28, 0, 1);
+          blurStrength = Math.sin(p * Math.PI);
+          const arcE = easeInOutCubic(p);
+          tileCX = quadBezier(dotRestCX, (dotRestCX + centerX) * 0.5, centerX, arcE);
+          tileCY = quadBezier(dotRestCY, wmY - wmH * 0.42, centerY, arcE);
+          tileRotDeg = lerp(dot.angleDeg, 0, easeOutCubic(p));
+          tileActive = p > 0.72;
+          tileSize = lerp(dotBaseSize, dotBaseSize * 1.2, arcE);
+          tileRadius = lerp(0, 4, clamp((p - 0.72) / 0.28, 0, 1));
+        } else if (ct >= 1.72) {
+          const p = norm(ct, 1.72, 2.06);
+          const sp = backOutSpring(p, 0.58, 16.0);
+          sCX = centerX; sCY = centerY; emOpacity = 0;
+          tileActive = true; tileCX = centerX; tileCY = centerY; tileRotDeg = 0;
+          tileSize = lerp(dotBaseSize * 1.2, favSize, sp);
+          tileRadius = lerp(4, favRadius, clamp(p * 1.35, 0, 1));
+          const sc = sFavScale * lerp(0.96, 1.0, sp); sScaleX = sc; sScaleY = sc;
+          favCrossfade = easeOutCubic(norm(p, 0.68, 1.0));
+        }
+      } else if (modeKey === 'outro-magnetic') {
+        videoDim = lerp(0.20, 0.50, easeOutCubic(norm(ct, 0, 0.30)));
+        if (ct < 0.30) {
+          baselineClip = true;
+          const rise = lerp(wmH * 1.05, 0, easeOutExpo(norm(ct, 0, 0.30)));
+          sCY = sRestCY + rise; emTy = rise; tileCY = dotRestCY + rise;
+        } else if (ct >= 0.72 && ct < 1.14) {
+          const p = norm(ct, 0.72, 1.14);
+          const e = easeInOutQuart(p);
+          sCX = lerp(sRestCX, centerX, e); sCY = lerp(sRestCY, centerY, e);
+          const sc = lerp(1, sFavScale, e);
+          const stretch = Math.sin(p * Math.PI) * 0.08;
+          sScaleX = sc * (1 + stretch); sScaleY = sc * (1 - stretch * 0.5);
+          emTx = -(emRestX - sRestCX + emRestW * 0.88) * e;
+          emScaleX = 1 + Math.sin(p * Math.PI) * 0.14;
+          emOpacity = 1 - clamp((p - 0.72) / 0.28, 0, 1);
+          blurStrength = Math.sin(p * Math.PI) * 1.15;
+          tileCX = lerp(dotRestCX, centerX, e); tileCY = lerp(dotRestCY, centerY, e);
+          tileRotDeg = lerp(dot.angleDeg, 0, e);
+          dotOpacity = 1 - clamp((p - 0.72) / 0.28, 0, 1);
+        } else if (ct >= 1.14) {
+          const p = norm(ct, 1.14, 1.46);
+          const sp = backOutSpring(p, 0.56, 17.0);
+          sCX = centerX; sCY = centerY; emOpacity = 0;
+          tileActive = true; tileCX = centerX; tileCY = centerY; tileRotDeg = 0;
+          tileSize = lerp(favSize * 0.12, favSize, sp);
+          tileRadius = lerp(favRadius * 0.25, favRadius, clamp(p * 1.4, 0, 1));
+          const sc = sFavScale * lerp(0.94, 1.0, sp); sScaleX = sc; sScaleY = sc;
+          favCrossfade = easeOutCubic(norm(p, 0.68, 1.0));
+        }
+      } else if (modeKey === 'outro-slit') {
+        videoDim = lerp(0.18, 0.48, easeOutCubic(norm(ct, 0, 0.40)));
+        if (ct < 0.40) {
+          baselineClip = true;
+          const rise = lerp(wmH * 1.1, 0, easeOutExpo(norm(ct, 0, 0.40)));
+          sCY = sRestCY + rise; emTy = rise; tileCY = dotRestCY + rise;
+        } else if (ct >= 0.94 && ct < 1.48) {
+          const p = norm(ct, 0.94, 1.48);
+          const e = easeInOutQuart(p);
+          slitFold = easeInOutCubic(norm(p, 0, 0.78));
+          sCX = lerp(sRestCX, centerX, e); sCY = lerp(sRestCY, centerY, e);
+          const sc = lerp(1, sFavScale, e); sScaleX = sc; sScaleY = sc;
+          emTx = -(emRestX - sRestCX + emRestW * 0.75) * e;
+          emOpacity = 1 - clamp((p - 0.74) / 0.26, 0, 1);
+          tileCX = lerp(dotRestCX, centerX, easeOutCubic(p));
+          tileCY = lerp(dotRestCY, centerY, easeInOutCubic(p));
+          tileRotDeg = lerp(dot.angleDeg, 0, easeOutCubic(p));
+          tileActive = p > 0.72;
+          tileSize = lerp(dotBaseSize, dotBaseSize * 1.2, e);
+          tileRadius = lerp(0, 4, clamp((p - 0.72) / 0.28, 0, 1));
+        } else if (ct >= 1.48) {
+          const p = norm(ct, 1.48, 1.82);
+          const sp = backOutSpring(p, 0.58, 16.0);
+          sCX = centerX; sCY = centerY; emOpacity = 0;
+          tileActive = true; tileCX = centerX; tileCY = centerY; tileRotDeg = 0;
+          tileSize = lerp(dotBaseSize * 1.2, favSize, sp);
+          tileRadius = lerp(4, favRadius, clamp(p * 1.35, 0, 1));
+          const sc = sFavScale * lerp(0.96, 1.0, sp); sScaleX = sc; sScaleY = sc;
+          favCrossfade = easeOutCubic(norm(p, 0.68, 1.0));
+        }
+      } else if (modeKey === 'reveal-unfold') {
+        videoDim = lerp(0.18, 0.46, easeOutCubic(norm(ct, 0, 0.30)));
+        if (ct < 0.30) {
+          const sp = backOutSpring(norm(ct, 0, 0.30), 0.62, 15.0);
+          sCX = centerX; sCY = centerY; sScaleX = sFavScale * sp; sScaleY = sFavScale * sp;
+          tileActive = true; tileCX = centerX; tileCY = centerY;
+          tileSize = favSize * sp; tileRadius = favRadius * sp;
+          tileRotDeg = 0; favCrossfade = 1; emOpacity = 0;
+        } else if (ct < 0.88) {
+          const p = norm(ct, 0.30, 0.88);
+          const e = easeOutExpo(p);
+          const arcE = easeInOutCubic(p);
+          sCX = lerp(centerX, sRestCX, e); sCY = lerp(centerY, sRestCY, e);
+          const sc = lerp(sFavScale, 1, e); sScaleX = sc; sScaleY = sc;
+          emTx = lerp(-(emRestX - sRestCX + emRestW * 0.72), 0, e);
+          emOpacity = clamp(p / 0.25, 0, 1);
+          blurStrength = Math.sin(p * Math.PI) * 0.85;
+          tileActive = p < 0.65;
+          favCrossfade = 1 - easeOutCubic(norm(p, 0, 0.16));
+          tileCX = quadBezier(centerX, (centerX + dotRestCX) * 0.5, dotRestCX, arcE);
+          tileCY = quadBezier(centerY, wmY - wmH * 0.42, dotRestCY, arcE);
+          tileSize = lerp(favSize, dotBaseSize, e);
+          tileRadius = lerp(favRadius, 0, e);
+          tileRotDeg = lerp(0, dot.angleDeg * 0.5, arcE);
+        } else {
+          const p = norm(ct, 0.88, 1.14);
+          const sp = backOutSpring(p, 0.52, 16.5);
+          tileActive = false; tileCX = dotRestCX; tileCY = dotRestCY;
+          tileRotDeg = lerp(dot.angleDeg * 0.5, dot.angleDeg, sp);
+        }
+      }
+
+      drawBackgroundPlate(ctx, W, H, plate, ct, videoDim);
+      ctx.save();
+      ctx.globalAlpha = masterAlpha;
+      if (baselineClip) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, wmY + wmH + 4);
+        ctx.clip();
+      }
+
+      if (emOpacity > 0.005) {
+        const sClipLeft = sCX + (sRestW * sScaleX) * 0.05;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(sClipLeft, 0, W - sClipLeft, H);
+        ctx.clip();
+        ctx.globalAlpha = masterAlpha * emOpacity;
+
+        const dw = emRestW * emScaleX;
+        const dh = emRestH;
+        const dx = emRestX + emTx;
+        const dy = emRestY + emTy;
+
+        if (slitFold > 0.005) {
+          const sr = 0.52;
+          const srcSplitY = em.canvas.height * sr;
+          const dstSplitY = dy + dh * sr;
+          const foldScale = Math.max(0.02, 1 - slitFold);
+          ctx.drawImage(em.canvas, 0, 0, em.canvas.width, srcSplitY, dx, dstSplitY - (dh * sr) * foldScale, dw, (dh * sr) * foldScale);
+          ctx.drawImage(em.canvas, 0, srcSplitY, em.canvas.width, em.canvas.height - srcSplitY, dx, dstSplitY, dw, (dh * (1 - sr)) * foldScale);
+        } else {
+          if (blurStrength > 0.14) {
+            ctx.save();
+            ctx.globalAlpha = masterAlpha * emOpacity * 0.22 * blurStrength;
+            ctx.drawImage(em.canvas, dx + 6 * blurStrength, dy, dw, dh);
+            ctx.restore();
+          }
+          ctx.drawImage(em.canvas, dx, dy, dw, dh);
+        }
+        ctx.restore();
+      }
+
+      const sDrawW = sRestW * sScaleX;
+      const sDrawH = sRestH * sScaleY;
+      const sDrawX = sCX - sDrawW / 2;
+      const sDrawY = sCY - sDrawH / 2;
+
+      if (favCrossfade < 0.995) {
+        ctx.save();
+        ctx.globalAlpha = masterAlpha * (1 - favCrossfade);
+        ctx.drawImage(sg.blueCanvas, sDrawX, sDrawY, sDrawW, sDrawH);
+        ctx.restore();
+      }
+
+      if (tileActive) {
+        if (favCrossfade < 0.995) {
+          ctx.save();
+          ctx.globalAlpha = masterAlpha * (1 - favCrossfade);
+          ctx.translate(tileCX, tileCY);
+          ctx.rotate(tileRotDeg * Math.PI / 180);
+          roundedRectPath(ctx, -tileSize / 2, -tileSize / 2, tileSize, tileSize, tileRadius);
+          ctx.fillStyle = assets.brandHex;
+          ctx.fill();
+          ctx.clip();
+          ctx.rotate(-tileRotDeg * Math.PI / 180);
+          ctx.translate(-tileCX, -tileCY);
+          ctx.drawImage(sg.whiteCanvas, sDrawX, sDrawY, sDrawW, sDrawH);
+          ctx.restore();
+        }
+        if (favCrossfade > 0.005) {
+          ctx.save();
+          ctx.globalAlpha = masterAlpha * favCrossfade;
+          ctx.drawImage(fav.canvas, tileCX - tileSize / 2, tileCY - tileSize / 2, tileSize, tileSize);
+          ctx.restore();
+        }
+      } else if (dotOpacity > 0.005) {
+        ctx.save();
+        ctx.globalAlpha = masterAlpha * dotOpacity;
+        ctx.translate(tileCX, tileCY);
+        ctx.rotate((tileRotDeg - dot.angleDeg) * Math.PI / 180);
+        ctx.drawImage(dot.canvas, -dotRestW / 2, -dotRestH / 2, dotRestW, dotRestH);
+        ctx.restore();
+      }
+
+      if (baselineClip) ctx.restore();
+      ctx.restore();
+      if (includeGuides) drawGuides(ctx, W, H, dockInfo);
+    }
+
+    // =========================================================================
+    // 7. RENDER LOOP & TIMELINE
+    // =========================================================================
+    const stageCanvas = document.getElementById('stage-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+
+    function rebuildTimeline() {
+      const cfg = MODES[state.mode];
+      const scrubber = document.getElementById('scrubber');
+      scrubber.max = cfg.duration.toFixed(3);
+      document.getElementById('time-total').textContent = `${cfg.duration.toFixed(2)}s`;
+
+      const rail = document.getElementById('phase-rail');
+      const labels = document.getElementById('phase-labels');
+      rail.innerHTML = '';
+      labels.innerHTML = '';
+      cfg.phases.forEach(p => {
+        const seg = document.createElement('div');
+        seg.className = 'phase-seg';
+        seg.style.width = `${((p.end - p.start) / cfg.duration) * 100}%`;
+        rail.appendChild(seg);
+        const lbl = document.createElement('span');
+        lbl.textContent = p.name;
+        labels.appendChild(lbl);
+      });
+    }
+
+    function renderCurrentFrame() {
+      const dims = getLogicalDims(state.aspect);
+      const dpr = Math.min(window.devicePixelRatio || 2, 2);
+      if (stageCanvas.width !== dims.w * dpr || stageCanvas.height !== dims.h * dpr) {
+        stageCanvas.width = dims.w * dpr;
+        stageCanvas.height = dims.h * dpr;
+      }
+
+      const ctx = stageCanvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      drawFrame(ctx, dims.w, dims.h, state.mode, state.time, state.plate, true);
+      ctx.restore();
+
+      const cfg = MODES[state.mode];
+      const ct = clamp(state.time, 0, cfg.duration);
+      document.getElementById('time-now').textContent = `${ct.toFixed(2)}s`;
+      document.getElementById('frame-now').textContent = `Frame ${Math.round(ct * 60)}`;
+      document.getElementById('scrubber').value = ct.toFixed(3);
+      document.getElementById('phase-fill').style.width = `${(ct / cfg.duration) * 100}%`;
+
+      const activePhase = cfg.phases.find(p => ct >= p.start && ct <= p.end) || cfg.phases[cfg.phases.length - 1];
+      if (activePhase) document.getElementById('phase-now').textContent = activePhase.name;
+    }
+
+    function tick(ts) {
+      if (state.lastTs === null) state.lastTs = ts;
+      const dt = Math.min((ts - state.lastTs) / 1000, 0.08);
+      state.lastTs = ts;
+
+      if (state.playing && !state.exporting) {
+        const cfg = MODES[state.mode];
+        state.time += dt * state.speed;
+
+        if (state.time >= cfg.duration) {
+          if (state.loop) {
+            state.time = 0;
+            if (state.speed === 1) triggerLiveSoundCycle();
+          } else {
+            state.time = cfg.duration;
+            state.playing = false;
+            syncPlayBtn();
+          }
+        }
+        renderCurrentFrame();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 8. EXPORTS: 1080P WEBM (WITH MIXED STEREO SFX), 48KHZ WAV, PNG, HTML
+    // =========================================================================
+    async function exportWebM() {
+      if (state.exporting) return;
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('WebM export is not supported in this browser');
+        return;
+      }
+
+      state.exporting = true;
+      stopActiveLiveAudio();
+      const wasPlaying = state.playing;
+      const savedTime = state.time;
+      state.playing = false;
+      syncPlayBtn();
+
+      const overlay = document.getElementById('export-overlay');
+      const bar = document.getElementById('export-bar');
+      const pctEl = document.getElementById('export-pct');
+      overlay.classList.add('visible');
+      bar.style.width = '0%';
+      pctEl.textContent = '0%';
+
+      const outDims = getExportDims(state.aspect);
+      const logical = getLogicalDims(state.aspect);
+      const expCanvas = createCanvas(outDims.w, outDims.h);
+      const eCtx = expCanvas.getContext('2d');
+
+      const videoStream = expCanvas.captureStream(60);
+      let combinedStream = videoStream;
+      let audioCtx = null;
+      const cfg = MODES[state.mode];
+
+      if (state.soundPack !== 'muted' && state.volume > 0.001) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          const dest = audioCtx.createMediaStreamDestination();
+          scheduleSoundPack(
+            audioCtx,
+            dest,
+            state.soundPack,
+            state.mode,
+            audioCtx.currentTime + 0.05,
+            state.afterReveal === 'dock',
+            state.volume,
+            state.reverbWet
+          );
+          combinedStream = new MediaStream([...videoStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+        } catch (e) {
+          console.warn('Audio mix skipped:', e);
+        }
+      }
+
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? 'video/webm;codecs=vp9,opus'
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : 'video/webm';
+
+      const recorder = new MediaRecorder(combinedStream, { mimeType, videoBitsPerSecond: 14000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      const done = new Promise(resolve => { recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' })); });
+
+      recorder.start();
+
+      const fps = 60;
+      const totalFrames = Math.ceil(cfg.duration * fps);
+      const sx = outDims.w / logical.w;
+      const sy = outDims.h / logical.h;
+
+      for (let f = 0; f <= totalFrames; f++) {
+        eCtx.save();
+        eCtx.scale(sx, sy);
+        drawFrame(eCtx, logical.w, logical.h, state.mode, f / fps, state.plate, false);
+        eCtx.restore();
+
+        const pct = Math.round((f / totalFrames) * 100);
+        bar.style.width = `${pct}%`;
+        pctEl.textContent = `${pct}%`;
+        await new Promise(r => setTimeout(r, 16));
+      }
+
+      recorder.stop();
+      const blob = await done;
+      if (audioCtx) audioCtx.close().catch(() => {});
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `seminara-${state.mode}-${state.aspect.replace(':', 'x')}.webm`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      overlay.classList.remove('visible');
+      state.exporting = false;
+      state.time = savedTime;
+      state.playing = wasPlaying;
+      syncPlayBtn();
+      renderCurrentFrame();
+      showToast('Exported 1080p 60fps video (.webm)');
+    }
+
+    function exportEndFramePNG() {
+      const outDims = getExportDims(state.aspect);
+      const logical = getLogicalDims(state.aspect);
+      const c = createCanvas(outDims.w, outDims.h);
+      const ctx = c.getContext('2d');
+      const cfg = MODES[state.mode];
+      const wasFade = state.fadeOut;
+      state.fadeOut = false;
+
+      ctx.save();
+      ctx.scale(outDims.w / logical.w, outDims.h / logical.h);
+      drawFrame(ctx, logical.w, logical.h, state.mode, cfg.duration, 'alpha', false);
+      ctx.restore();
+
+      state.fadeOut = wasFade;
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = `seminara-${state.mode}-endframe-${state.aspect.replace(':', 'x')}.png`;
+      a.click();
+      showToast('Exported 1080p transparent end frame (.png)');
+    }
+
+    function saveStandalonePage() {
+      const payload = {
+        wordmark: assets.wordmarkDataUrl ? { dataUrl: assets.wordmarkDataUrl, name: assets.wordmarkName } : null,
+        favicon: assets.faviconDataUrl ? { dataUrl: assets.faviconDataUrl, name: assets.faviconName } : null,
+        keyingThreshold: assets.keyingThreshold,
+      };
+      const clone = document.documentElement.cloneNode(true);
+      const script = clone.querySelector('#embedded-seminara-assets');
+      if (script) {
+        script.textContent = `\n    window.__EMBEDDED_SEMINARA_ASSETS__ = ${JSON.stringify(payload)};\n  `;
+      }
+      const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'seminara-motion-studio.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Saved standalone page (seminara-motion-studio.html)');
+    }
+
+    // =========================================================================
+    // 9. UI SYNC & EVENT WIRING
+    // =========================================================================
+    function refreshAssetUI() {
+      const loaded = assets.wordmarkLoaded || assets.faviconLoaded;
+      document.getElementById('status-dot').classList.toggle('loaded', loaded);
+      const txt = document.getElementById('status-text');
+      if (assets.wordmarkLoaded && assets.faviconLoaded) {
+        txt.textContent = `Loaded: ${assets.wordmarkName} & ${assets.faviconName}`;
+      } else if (assets.wordmarkLoaded) {
+        txt.textContent = `Wordmark loaded: ${assets.wordmarkName}`;
+      } else if (assets.faviconLoaded) {
+        txt.textContent = `Favicon loaded: ${assets.faviconName}`;
+      } else {
+        txt.textContent = 'Drop seminara light.jpg and seminara favicon.png to animate your exact files.';
+      }
+
+      const grid = document.getElementById('modal-sprite-grid');
+      grid.innerHTML = '';
+      const addCard = (label, canvas) => {
+        if (!canvas) return;
+        const card = document.createElement('div');
+        card.className = 'sprite-card';
+        const prev = document.createElement('div');
+        prev.className = 'sprite-preview alpha-grid';
+        const img = document.createElement('img');
+        img.src = canvas.toDataURL();
+        prev.appendChild(img);
+        const cap = document.createElement('span');
+        cap.className = 'sprite-label';
+        cap.textContent = label;
+        card.appendChild(prev);
+        card.appendChild(cap);
+        grid.appendChild(card);
+      };
+      assets.glyphs.forEach(g => addCard(g.label, g.canvas));
+      addCard('i dot', assets.iDot && assets.iDot.canvas);
+      addCard('Favicon', assets.favicon && assets.favicon.canvas);
+    }
+
+    function syncPlayBtn() {
+      document.getElementById('icon-play').classList.toggle('hidden', state.playing);
+      document.getElementById('icon-pause').classList.toggle('hidden', !state.playing);
+      document.getElementById('play-text').textContent = state.playing ? 'Pause' : 'Play';
+    }
+
+    function selectMode(modeKey) {
+      state.mode = modeKey;
+      state.time = 0;
+      state.playing = true;
+      document.querySelectorAll('.mode-item').forEach(b => b.classList.toggle('active', b.dataset.mode === modeKey));
+      document.getElementById('intro-dock-panel').classList.toggle('hidden', !isIntroMode(modeKey));
+      syncPlayBtn();
+      rebuildTimeline();
+      renderCurrentFrame();
+      getLiveAudioCtx();
+      if (state.speed === 1) triggerLiveSoundCycle();
+    }
+
+    document.querySelectorAll('.mode-item').forEach(btn => {
+      btn.addEventListener('click', () => selectMode(btn.dataset.mode));
+    });
+
+    // Intro dock controls
+    document.querySelectorAll('[data-after]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.afterReveal = btn.dataset.after;
+        document.querySelectorAll('[data-after]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('dock-subcontrols').classList.toggle('hidden', state.afterReveal !== 'dock');
+        renderCurrentFrame();
+      });
+    });
+
+    document.getElementById('slider-dock-size').addEventListener('input', (e) => {
+      state.dockSizePct = parseInt(e.target.value, 10);
+      document.getElementById('val-dock-size').textContent = `${state.dockSizePct}%`;
+      renderCurrentFrame();
+    });
+
+    document.querySelectorAll('[data-margin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cornerMargin = btn.dataset.margin;
+        document.querySelectorAll('[data-margin]').forEach(b => b.classList.toggle('active', b === btn));
+        renderCurrentFrame();
+      });
+    });
+
+    document.getElementById('toggle-title-guide').addEventListener('click', (e) => {
+      state.showTitleGuide = !state.showTitleGuide;
+      e.currentTarget.classList.toggle('on', state.showTitleGuide);
+      renderCurrentFrame();
+    });
+
+    // Sound design controls
+    document.getElementById('select-sound-pack').addEventListener('change', (e) => {
+      state.soundPack = e.target.value;
+      auditionCurrentSound();
+    });
+
+    document.getElementById('btn-audition').addEventListener('click', auditionCurrentSound);
+
+    document.getElementById('slider-volume').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      state.volume = v / 100;
+      document.getElementById('val-volume').textContent = `${v}%`;
+    });
+
+    document.getElementById('slider-reverb').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      state.reverbWet = v / 100;
+      document.getElementById('val-reverb').textContent = `${v}%`;
+    });
+
+    // Aspect ratio & plates
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.aspect = btn.dataset.aspect;
+        document.querySelectorAll('.ratio-btn').forEach(b => b.classList.toggle('active', b === btn));
+        stageFrame.classList.remove('ratio-9-16', 'ratio-1-1');
+        if (state.aspect === '9:16') {
+          stageFrame.classList.add('ratio-9-16');
+          document.getElementById('export-res-badge').textContent = '1080×1920 · 60fps';
+        } else if (state.aspect === '1:1') {
+          stageFrame.classList.add('ratio-1-1');
+          document.getElementById('export-res-badge').textContent = '1080×1080 · 60fps';
+        } else {
+          document.getElementById('export-res-badge').textContent = '1920×1080 · 60fps';
+        }
+        renderCurrentFrame();
+      });
+    });
+
+    document.querySelectorAll('.plate-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.plate = btn.dataset.plate;
+        document.querySelectorAll('.plate-btn').forEach(b => b.classList.toggle('active', b === btn));
+        stageFrame.classList.toggle('alpha-grid', state.plate === 'alpha');
+        renderCurrentFrame();
+      });
+    });
+
+    document.getElementById('btn-safe-zones').addEventListener('click', (e) => {
+      state.safeZones = !state.safeZones;
+      e.currentTarget.textContent = state.safeZones ? 'Safe zones: On' : 'Safe zones: Off';
+      e.currentTarget.style.color = state.safeZones ? '#34D399' : 'var(--text-secondary)';
+      renderCurrentFrame();
+    });
+
+    // Transport
+    document.getElementById('btn-play').addEventListener('click', () => {
+      getLiveAudioCtx();
+      const cfg = MODES[state.mode];
+      if (!state.playing && state.time >= cfg.duration - 0.02) {
+        state.time = 0;
+      }
+      state.playing = !state.playing;
+      syncPlayBtn();
+      if (state.playing && state.time < 0.08 && state.speed === 1) triggerLiveSoundCycle();
+      if (!state.playing) stopActiveLiveAudio();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      getLiveAudioCtx();
+      state.time = 0;
+      state.playing = true;
+      syncPlayBtn();
+      renderCurrentFrame();
+      if (state.speed === 1) triggerLiveSoundCycle();
+    });
+
+    document.getElementById('btn-loop').addEventListener('click', (e) => {
+      state.loop = !state.loop;
+      e.currentTarget.classList.toggle('btn-active', state.loop);
+    });
+
+    document.getElementById('btn-fade').addEventListener('click', (e) => {
+      state.fadeOut = !state.fadeOut;
+      e.currentTarget.classList.toggle('btn-active', state.fadeOut);
+      renderCurrentFrame();
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.speed = parseFloat(btn.dataset.speed);
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.getElementById('scrubber').addEventListener('input', (e) => {
+      state.playing = false;
+      stopActiveLiveAudio();
+      syncPlayBtn();
+      state.time = parseFloat(e.target.value);
+      renderCurrentFrame();
+    });
+
+    // Inspect layers modal
+    const modal = document.getElementById('inspect-modal');
+    document.getElementById('btn-inspect-layers').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('keying-slider').addEventListener('input', (e) => {
+      assets.keyingThreshold = parseInt(e.target.value, 10);
+      document.getElementById('keying-val').textContent = String(assets.keyingThreshold);
+      if (assets.rawWordmarkImg) segmentWordmark(assets.rawWordmarkImg);
+    });
+
+    document.getElementById('btn-reset-logos').addEventListener('click', async () => {
+      await dbClear();
+      assets.wordmarkLoaded = false;
+      assets.faviconLoaded = false;
+      assets.wordmarkDataUrl = null;
+      assets.faviconDataUrl = null;
+      assets.rawWordmarkImg = null;
+      assets.rawFaviconImg = null;
+      buildVectorFallback();
+      renderCurrentFrame();
+      showToast('Reset to built-in vector fallback');
+    });
+
+    // File uploads & Drag-and-drop
+    const fileInput = document.getElementById('file-input');
+    document.getElementById('btn-load-files').addEventListener('click', () => fileInput.click());
+    document.getElementById('btn-status-upload').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => { handleFiles(e.target.files); e.target.value = ''; });
+
+    let dragDepth = 0;
+    const dropOverlay = document.getElementById('drop-overlay');
+    window.addEventListener('dragenter', (e) => { e.preventDefault(); dragDepth++; dropOverlay.classList.add('visible'); });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dropOverlay.classList.remove('visible');
+    });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      dropOverlay.classList.remove('visible');
+      if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+    });
+
+    // Exports & Standalone Save
+    document.getElementById('btn-export-webm').addEventListener('click', exportWebM);
+    document.getElementById('btn-export-wav').addEventListener('click', exportWavStem);
+    document.getElementById('btn-export-png').addEventListener('click', exportEndFramePNG);
+    document.getElementById('btn-save-standalone').addEventListener('click', saveStandalonePage);
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); document.getElementById('btn-play').click(); }
+      else if (e.key === 'r' || e.key === 'R') { document.getElementById('btn-restart').click(); }
+      else if (e.code === 'ArrowRight') {
+        state.playing = false; stopActiveLiveAudio(); syncPlayBtn();
+        state.time = clamp(state.time + 1 / 60, 0, MODES[state.mode].duration);
+        renderCurrentFrame();
+      } else if (e.code === 'ArrowLeft') {
+        state.playing = false; stopActiveLiveAudio(); syncPlayBtn();
+        state.time = clamp(state.time - 1 / 60, 0, MODES[state.mode].duration);
+        renderCurrentFrame();
+      }
+    });
+
+    // =========================================================================
+    // 10. BOOTSTRAP
+    // =========================================================================
+    window.onload = async function () {
+      buildVectorFallback();
+      rebuildTimeline();
+
+      const embedded = window.__EMBEDDED_SEMINARA_ASSETS__;
+      if (embedded && (embedded.wordmark || embedded.favicon)) {
+        if (typeof embedded.keyingThreshold === 'number') {
+          assets.keyingThreshold = embedded.keyingThreshold;
+          document.getElementById('keying-slider').value = String(embedded.keyingThreshold);
+          document.getElementById('keying-val').textContent = String(embedded.keyingThreshold);
+        }
+        if (embedded.wordmark) {
+          assets.wordmarkDataUrl = embedded.wordmark.dataUrl;
+          assets.wordmarkName = embedded.wordmark.name || 'seminara-wordmark';
+          assets.rawWordmarkImg = await dataUrlToImage(embedded.wordmark.dataUrl);
+          segmentWordmark(assets.rawWordmarkImg);
+        }
+        if (embedded.favicon) {
+          assets.faviconDataUrl = embedded.favicon.dataUrl;
+          assets.faviconName = embedded.favicon.name || 'seminara-favicon';
+          assets.rawFaviconImg = await dataUrlToImage(embedded.favicon.dataUrl);
+          processFavicon(assets.rawFaviconImg);
+        }
+      } else {
+        const savedWm = await dbGet('wordmark');
+        const savedFav = await dbGet('favicon');
+        if (savedWm && savedWm.dataUrl) {
+          assets.wordmarkDataUrl = savedWm.dataUrl;
+          assets.wordmarkName = savedWm.name || 'seminara-wordmark';
+          assets.rawWordmarkImg = await dataUrlToImage(savedWm.dataUrl);
+          segmentWordmark(assets.rawWordmarkImg);
+        }
+        if (savedFav && savedFav.dataUrl) {
+          assets.faviconDataUrl = savedFav.dataUrl;
+          assets.faviconName = savedFav.name || 'seminara-favicon';
+          assets.rawFaviconImg = await dataUrlToImage(savedFav.dataUrl);
+          processFavicon(assets.rawFaviconImg);
+        }
+      }
+
+      renderCurrentFrame();
+      requestAnimationFrame(tick);
+    };
+  </script>
+</body>
+</html>
